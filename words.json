@@ -1686,6 +1686,22 @@
       "score": null,
       "sightings": [],
       "proposed": "entintlelist"
+    },
+    {
+      "slug": "betterified",
+      "word": "betterified",
+      "pos": "verb (past participle) · adjective",
+      "say": "BET·ter·i·fied",
+      "coiner": "marsita",
+      "status": "coined",
+      "def": "To be subjected to a process of betterification.",
+      "cite": "The app was betterified again overnight. Nobody asked, and now nothing is where it was.",
+      "etym": "better + -ify, + -ed. English can already better something, but to better is a single act: one improvement, done. The -ify turns it into a process, something that is applied to you, and in the passive you don't get a say.",
+      "note": "betterified ----> to be subjected to a process of betterification.\n\nThe -fication family on this site (intertwinification, entitledfication, intercomminglification) names processes. This one names the process that everything is now in: continuous improvement, whether or not anything improves.",
+      "forms": "betterify (verb), betterification (noun, the process)",
+      "score": null,
+      "sightings": [],
+      "proposed": "betterified"
     }
   ],
   "seams": [
