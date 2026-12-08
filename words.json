@@ -1702,6 +1702,41 @@
       "score": null,
       "sightings": [],
       "proposed": "betterified"
+    },
+    {
+      "slug": "not-obviously-obvious",
+      "word": "kind of obvious but not obviously obvious",
+      "pos": "adjective — wanted: obvious, but not to everyone",
+      "say": "",
+      "coiner": "marsita",
+      "status": "wanted",
+      "def": "Kind of obvious, but not obviously obvious. There is a non-zero chance someone may not know, so you are not making yourself a fool by pointing it out, although a disclaimer would be practical: “I know it is obvious, but…”",
+      "cite": "I know it is obvious, but…",
+      "etym": "obvious is from Latin obvius, “in the way”, from ob viam, “against the road”: the thing you meet on the road, that you cannot miss. The gap is for things that are on the road, but not everyone walks that road.",
+      "note": "Need a word for such kind of obvious vibe.\n\nEnglish has two settings: obvious, and not obvious. Saying an obvious thing risks making yourself a fool, and saying nothing risks someone not knowing. So people reach for a disclaimer every time. A word would carry the disclaimer inside it.",
+      "attested": [
+        {
+          "where": "“at the risk of stating the obvious”",
+          "what": "The standard disclaimer. Seven words to do the job of one.",
+          "url": "https://idioms.thefreedictionary.com/at+the+risk+of+stating+the+obvious"
+        },
+        {
+          "where": "Captain Obvious",
+          "what": "Covers the opposite case: obvious to everyone, and pointing it out does make you a fool."
+        },
+        {
+          "where": "trivial / non-trivial — maths and engineering",
+          "what": "Trivial means obvious once you see it, but it is notorious for being said about things that were not obvious to the listener at all."
+        },
+        {
+          "where": "obvious in hindsight",
+          "what": "Obvious only afterwards. Close, but it is about time, not about who knows."
+        }
+      ],
+      "proposals": [],
+      "score": null,
+      "sightings": [],
+      "proposed": "kind of obvious but not obviously obvious"
     }
   ],
   "seams": [
