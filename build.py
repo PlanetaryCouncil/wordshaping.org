@@ -404,6 +404,16 @@ def word_page(w, site, d):
             p.append(f'<div class="sight"><div class="when">{e(a.get("where"))}{link}</div>'
                      f'<p class="what">{e(a.get("what"))}</p></div>')
 
+    reps = w.get("replies", [])
+    if reps:
+        p.append('<h2>Default replies</h2>'
+                 '<p class="lede">Ready-made lines for when the moment comes.</p>')
+        for r in reps:
+            p.append(f'<div class="sight"><div class="when">{e(r.get("when"))}</div>')
+            for ln in r["lines"]:
+                p.append(f'<p class="what"><b>{e(ln["who"])}:</b> {e(ln["say"])}</p>')
+            p.append('</div>')
+
     if wanted:
         p.extend(proposals_block(w))
     sg = [] if wanted else w.get("sightings", [])
