@@ -1704,6 +1704,33 @@
       "proposed": "betterified"
     },
     {
+      "slug": "sheeplefication",
+      "word": "sheeplefication",
+      "pos": "noun",
+      "say": "SHEEP·le·fi·CA·tion",
+      "coiner": "marsita",
+      "status": "coined",
+      "def": "The process of turning people into sheeple.",
+      "etym": "sheeple + -fication. sheeple is sheep + people.",
+      "note": "sheeplefication ----> sheeple ----> kind of obvious meaning.",
+      "background": {
+        "text": "Sheeple is the existing word, for people who are docile, compliant or easily influenced. It goes back at least to 1945 and has been in Merriam-Webster since 2017. Sheeplefication is the process that produces them.",
+        "sources": [
+          {
+            "where": "sheeple — Merriam-Webster",
+            "url": "https://www.merriam-webster.com/dictionary/sheeple"
+          },
+          {
+            "where": "sheeple — Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/sheeple"
+          }
+        ]
+      },
+      "score": null,
+      "sightings": [],
+      "proposed": "sheeplefication"
+    },
+    {
       "slug": "not-obviously-obvious",
       "word": "kind of obvious but not obviously obvious",
       "pos": "adjective — wanted: obvious, but not to everyone",
