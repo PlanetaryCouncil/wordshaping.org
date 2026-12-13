@@ -1491,6 +1491,23 @@
       "proposed": "Actihating"
     },
     {
+      "slug": "actignoring",
+      "word": "actignoring",
+      "pos": "verb (present participle) · noun",
+      "say": "AK·tig·nor·ing",
+      "coiner": "marsita",
+      "status": "coined",
+      "family": "actihate",
+      "gloss": "ignoring, actively and on purpose",
+      "def": "Ignoring, actively: not failing to notice, but choosing not to respond, and doing it on purpose.",
+      "cite": "I'm not ignoring you, I'm actively ignoring you.",
+      "etym": "acti- (from active) + ignoring. A sibling of actihating.",
+      "note": "We have actihating, we should have actignoring.",
+      "score": null,
+      "sightings": [],
+      "proposed": "actignoring"
+    },
+    {
       "slug": "oneprompter",
       "word": "oneprompter",
       "pos": "noun",
