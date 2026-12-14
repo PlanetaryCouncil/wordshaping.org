@@ -1748,6 +1748,38 @@
       "proposed": "sheeplefication"
     },
     {
+      "slug": "trickledownified",
+      "word": "trickledownified",
+      "pos": "adjective · past participle",
+      "say": "TRI·kle·DOWN·i·fied",
+      "coiner": "marsita",
+      "status": "coined",
+      "forms": "trickledownify (verb), trickledownification (noun)",
+      "def": "Passed down to the level below when you level up: the thing you leave behind goes to someone downstairs while you go upstairs.",
+      "cite": "I'd be happy to level up (upstairs) for the facilitated event. While my existing general ticket to be trickledownified.",
+      "etym": "trickle down + -ify. Borrowed from trickle-down economics, where wealth at the top is supposed to trickle down to those below.",
+      "note": "Event downstairs. Event upstairs. I'll level up and go upstairs. My existing downstairs ticket to be trickledownified.",
+      "background": {
+        "text": "Coined in a WhatsApp message about an event with two floors: a general event downstairs and a facilitated event upstairs. Moving up meant the downstairs ticket could go to someone else.",
+        "sources": [
+          {
+            "where": "trickle-down economics — Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Trickle-down_economics"
+          }
+        ]
+      },
+      "specimens": [
+        {
+          "file": "whatsapp.jpg",
+          "alt": "WhatsApp message: I'd be happy to level up (upstairs) for the facilitated event. While my existing general ticket to be trickledownified",
+          "caption": "First written use, WhatsApp, 14 December 2026."
+        }
+      ],
+      "score": null,
+      "sightings": [],
+      "proposed": "trickledownified"
+    },
+    {
       "slug": "not-obviously-obvious",
       "word": "kind of obvious but not obviously obvious",
       "pos": "adjective — wanted: obvious, but not to everyone",
