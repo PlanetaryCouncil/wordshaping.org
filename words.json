@@ -1558,15 +1558,15 @@
       ]
     },
     {
-      "slug": "sausagefication",
-      "word": "sausagefication",
+      "slug": "sausagification",
+      "word": "sausagification",
       "pos": "noun",
-      "say": "SAU·sage·fi·CA·tion",
+      "say": "SAU·sage·i·fi·CA·tion",
       "coiner": "marsita",
       "status": "coined",
-      "def": "When memes become the reality, at a speed faster than you can contain.",
+      "def": "1. Showing from the inside how the sausages are made: when memes become the reality, at a speed faster than you can contain. 2. The process of converting anything into sausages.",
       "cite": "At some point organising singularity will be as simple as “make the biggest meme”.",
-      "etym": "sausage + -fication. From the saying about how sausages are made: the process is messy, fast, and better not watched too closely, and what comes out is real either way.",
+      "etym": "sausage + -ification, as in simplification. From the saying about how sausages are made: the process is messy, fast, and better not watched too closely, and what comes out is real either way.",
       "note": "That's how sausages are made, beyond the frontier.",
       "image": {
         "file": "covers.jpg",
@@ -1575,7 +1575,18 @@
       },
       "score": null,
       "sightings": [],
-      "proposed": "sausegefication"
+      "proposed": "sausegefication",
+      "was": [
+        "sausagefication"
+      ],
+      "forms": "sausagify (verb), sausagified (adjective). Not to be confused with sausaged, which is already English: squeezed tightly into a sausage shape.",
+      "specimens": [
+        {
+          "file": "before-after.jpg",
+          "alt": "Before: Sausegified, a stretched, weird, regrettable lump with a face. Not a good time. After: Sausaged, a plump, juicy, perfect sausage. A total upgrade.",
+          "caption": "Sense 2. Before: sausegified. After: sausaged."
+        }
+      ]
     },
     {
       "slug": "flabber",
