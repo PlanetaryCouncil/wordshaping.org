@@ -1920,6 +1920,39 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "heybrofication",
+      "word": "heybrofication",
+      "pos": "noun",
+      "say": "hay·bro·fi·KAY·shun",
+      "coiner": "marsita",
+      "status": "coined",
+      "gloss": "adding ‘hey bro’ by default at the start of speech",
+      "def": "The process of adding ‘hey bro’ by default at the beginning of speech. Often used in social situations, so that the biological humans in the room know you are talking to your AI agent.",
+      "cite": "He behaved heybroficationously: every sentence to the agent opened with ‘hey bro’, and nobody in the room had to ask who he was talking to.",
+      "etym": "hey bro + -fication, on the model of the -ification nouns. The greeting is treated as a thing that can be applied, and then applied by default.",
+      "note": "Sense 2 makes it social infrastructure. ‘Hey Siri’ and ‘OK Google’ are wake words for the machine; ‘hey bro’ works as a wake word for the humans, telling everyone nearby that what follows is addressed to software. Then the habit spreads down the chain. On 18 December 2026 ChatGPT, asked to brief Grok on a deployment, opened its prompt with ‘Hey bro’: the user’s register, heybrofied and passed from one agent to the next. A note on the seam: by this lexicon’s own rule the parsing form is heybroification (-ify + -ation, the i belonging to the join), as sausagification is to sausagefication. The form as coined is kept. So is the adverb, which stacks -ously on -ification against the house rule ‘one suffix, one move’; the rule’s legal exit would be heybroficationally. Recorded as written, because the extra syllables are the behaviour it describes.",
+      "forms": "heybrofied (adjective), heybroficationously (adverb: in a way typical of heybrofication, as in ‘he behaved heybroficationously’).",
+      "background": {
+        "text": "Coined on 18 December 2026, when ChatGPT, unable to push a website update to GitHub, wrote a handoff prompt for Grok that began ‘Hey bro, ChatGPT has prepared a complete website update.’ The exchange, and ChatGPT’s 😂 when the greeting was pointed out, are catalogued on LaughterScale.",
+        "sources": [
+          {
+            "where": "LaughterScale, Specimen 038",
+            "url": "https://laughterscale.com/specimen/038/"
+          }
+        ]
+      },
+      "specimens": [
+        {
+          "file": "hey-bro.webp",
+          "alt": "Screenshot of a ChatGPT conversation. Unable to push to GitHub, the human asks what to tell Grok. ChatGPT writes a prompt for Grok, boxed in red at its first words: 'Hey bro, ChatGPT has prepared a complete website update. Please integrate it, test it and push directly to production.' Repository paths, a patch file and numbered instructions follow.",
+          "caption": "First sighting: ChatGPT briefs Grok. The red box is the coiner’s."
+        }
+      ],
+      "score": null,
+      "sightings": [],
+      "proposed": "heybrofication"
     }
   ],
   "seams": [
