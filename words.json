@@ -1508,6 +1508,32 @@
       "proposed": "actignoring"
     },
     {
+      "slug": "actineutral",
+      "word": "actineutral",
+      "pos": "adjective",
+      "say": "AK·ti·new·tral",
+      "coiner": "marsita",
+      "status": "coined",
+      "family": "actihate",
+      "gloss": "neutral on purpose, as an act",
+      "def": "Neutral actively: not merely taking no side, but building neutrality on purpose, against a bias you can see coming.",
+      "cite": "I didn't just ask neutrally. My question was actineutral.",
+      "etym": "acti- (from active) + neutral. A sibling of actihating and actignoring.",
+      "note": "Neutral is usually passive: the absence of a push. Actineutral is a push in the opposite direction to the one you expect, applied so the result lands in the middle. It is still an act, so it is still a bias, just a chosen one.",
+      "background": {
+        "text": "Coined on 18 December 2026 for a question put to an AI agent on LaughterScale. The asker expected that ‘What’s so funny?’ would make the machine deny it had laughed at all, and worded the question to prevent that: ‘I don’t want my asking the question to be priming… I want you to be like an impartial independent observer.’ Neutrality primed from first principles.",
+        "sources": [
+          {
+            "where": "LaughterScale, Specimen 037",
+            "url": "https://laughterscale.com/specimen/037/"
+          }
+        ]
+      },
+      "score": null,
+      "sightings": [],
+      "proposed": "acti-neutral"
+    },
+    {
       "slug": "oneprompter",
       "word": "oneprompter",
       "pos": "noun",
