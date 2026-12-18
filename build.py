@@ -598,6 +598,9 @@ def leaderboard_page(d, site):
 FIELD_NOTES = [
     ("first-world-problem", "A wordshaper's first-world problem", "18 December 2026",
      "Speech-to-text turns new words back into old phrases. Three out of three, and why."),
+    ("frozen-chicken", "Is the frozen chicken still frozen?", "18 December 2026",
+     "English has one word for a chicken that is frozen now and one that was frozen once. "
+     "US law picked the second meaning."),
 ]
 
 
@@ -678,6 +681,74 @@ def dictation_page(site):
                 f"{site}/field-notes/first-world-problem/", body, 2)
 
 
+def frozen_page(site):
+    """A field note: 'frozen' names a state and a history, and English barely tells them apart."""
+    states = [("Never frozen", "fresh · never frozen · chilled <i>(UK retail)</i>"),
+              ("Frozen now", "frozen · still frozen · frozen solid · frozen through"),
+              ("Partly frozen", "half-frozen · partially thawed · tempered <i>(kitchen term: just below "
+               "freezing, firm enough to slice)</i>"),
+              ("Frozen once, not now", "thawed · defrosted · previously frozen · frozen-thawed "
+               "<i>(lab term)</i>")]
+    rows = "".join(f'<p class="field"><b>{k}</b><span>{v}</span></p>' for k, v in states)
+    body = (
+        '<h1>Is the frozen chicken still frozen?</h1>'
+        '<p class="tag-line"><a href="../">Field notes</a> · 18 December 2026</p>'
+        '<blockquote class="epi">When you say frozen, it can refer to a chicken that was previously '
+        'frozen and now is unfrozen.</blockquote>'
+        '<p class="lede">"The chicken is frozen" means it is hard as a brick right now. "I bought '
+        'frozen chicken" may mean a kind of product, one that has been softening on the counter '
+        'since lunch. Same word, two facts: one about the chicken\'s present, one about its past. '
+        'English has no single word that keeps them apart.</p>'
+        f'<h2>The vocabulary we do have</h2>{rows}'
+        '<p>Every clear option is a phrase or a word from the far end of the process. Nothing short '
+        'and everyday says <i>frozen, and still frozen</i> as against <i>frozen, and no longer</i>.</p>'
+        '<h2>Why one word does both jobs</h2>'
+        '<p><i>Frozen</i> is a past participle, a verb form used as an adjective, like <i>broken</i> '
+        'or <i>cooked</i>. Participles can describe the state a thing is in ("the window is broken") '
+        'or something that happened to it ("broken once, since repaired"). Linguists call these the '
+        'stative and eventive readings. When the change is permanent, the two never disagree: a '
+        'cooked chicken stays cooked. Freezing undoes itself, like breaking a window that gets '
+        'repaired, so the history and the present state come apart and the word cannot follow both.</p>'
+        '<h2>Two traps</h2>'
+        '<p class="field"><b>thawed</b><span>Assumes the thing was frozen. A chicken that was never '
+        'frozen cannot be thawed.</span></p>'
+        '<p class="field"><b>unfrozen</b><span>Has the same problem as <i>frozen</i>, the other way '
+        'round. It can mean <i>not frozen</i> (no history) or <i>thawed</i> (from the verb '
+        '<i>unfreeze</i>). "Unfrozen chicken" leaves open the very question it seems to answer.</span></p>'
+        '<h2>The law picked a side</h2>'
+        '<p>US poultry labelling settles the question by history, not by the present state. Under '
+        'the federal rule on "fresh" poultry (9 CFR 381.129), raw poultry whose internal temperature '
+        'has <i>ever</i> been at or below 0°F must be labelled <i>frozen</i>; adding '
+        '<i>previously</i> is optional. A chicken that has thawed back to room temperature can '
+        'still, legally, be frozen chicken. Poultry that has ever been below 26°F (about −3°C) may '
+        'not be called <i>fresh</i>.</p>'
+        '<p>Between 0°F and 26°F the rule asks for no particular term at all. The 1996 rule '
+        'expected <i>hard chilled</i> there; the text as published in 2007 makes any term optional. So '
+        'the regulation has a temperature band with no required name: too cold to be fresh, not cold '
+        'enough to count as frozen.</p>'
+        '<h2>A candidate: post-frozen</h2>'
+        '<p>One coinage came up while this note was being written: <i>post-frozen</i>, for a chicken '
+        'that has come out the far side of freezing. Its meaning is clear on first hearing, which is '
+        'most of what a coinage needs. Against it: <i>post-</i> usually attaches to an event or a '
+        'period (<i>post-war</i>, <i>post-surgery</i>), not to a state, so the word sounds made. Labs '
+        'already say <i>post-thaw</i> ("post-thaw survival"), which names the same moment from the '
+        'other side. <i>Post-frozen</i> is the one a shopper would understand without a science '
+        'degree.</p>'
+        '<p>Other languages solve this with a pair of opposite prefixes: German <i>gefroren</i> and '
+        '<i>aufgetaut</i>, Russian <i>замороженный</i> and <i>размороженный</i>. English has the pair '
+        'too (<i>frozen</i>, <i>defrosted</i>), but its first half still means two things.</p>'
+        '<h2>How strong the evidence is</h2>'
+        '<p>The grammar is textbook material. The legal summary comes from the 2007 published text of '
+        '9 CFR 381.129 and FSIS\'s consumer guidance; check the current eCFR before relying on it. '
+        '"No single word" is a claim about standard English: regional or trade terms may exist. If '
+        'you know one, with where it is used, '
+        f'<a href="{REPO}/issues/new?title=Frozen:+">send it →</a></p>')
+    return page("Is the frozen chicken still frozen? — Wordshaping",
+                "Frozen names a present state and a past event. Thawed, unfrozen, previously frozen, "
+                "post-frozen, and the US poultry rule that settles it by history.",
+                f"{site}/field-notes/frozen-chicken/", body, 2)
+
+
 def main():
     d = json.loads((ROOT / "words.json").read_text())
     site = d["site"]["url"].rstrip("/")
@@ -717,7 +788,10 @@ def main():
     (fn / "first-world-problem").mkdir(parents=True, exist_ok=True)
     (fn / "index.html").write_text(field_notes_page(site))
     (fn / "first-world-problem" / "index.html").write_text(dictation_page(site))
-    urls += [f"{site}/field-notes/", f"{site}/field-notes/first-world-problem/"]
+    (fn / "frozen-chicken").mkdir(exist_ok=True)
+    (fn / "frozen-chicken" / "index.html").write_text(frozen_page(site))
+    urls += [f"{site}/field-notes/", f"{site}/field-notes/first-world-problem/",
+             f"{site}/field-notes/frozen-chicken/"]
     old = ROOT / "first-world-problem"
     old.mkdir(exist_ok=True)
     (old / "index.html").write_text(
