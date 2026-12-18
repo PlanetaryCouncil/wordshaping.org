@@ -173,13 +173,12 @@ def page(title, desc, canon, body, depth, jsonld=None, og_image=None):
 <style>{CSS}</style>
 </head>
 <body><div class="wrap">
-<nav><a href="{up if depth else ''}">the lexicon</a><a href="{up}leaderboard/">leaderboard</a><a href="{up}wanted/">wanted</a><a href="{up}working-table.html">working table</a><a href="{REPO}">source</a></nav>
+<nav><a href="{up if depth else ''}">the lexicon</a><a href="{up}leaderboard/">leaderboard</a><a href="{up}wanted/">wanted</a><a href="{up}working-table.html">working table</a><a href="{up}field-notes/">field notes</a><a href="{REPO}">source</a></nav>
 {body}
 <footer>
 <a href="{up if depth else ''}">Wordshaping</a> — a lexicon of words that should already exist.<br>
 Sightings are the only thing ranked here. Add one by
 <a href="{REPO}/issues/new">opening an issue</a> or editing <code>words.json</code>.<br>
-Field note: <a href="{up}first-world-problem/">a wordshaper's first-world problem</a><br>
 On X: <a href="{X}">@wordshaping</a>
 </footer>
 </div></body>
@@ -596,14 +595,37 @@ def leaderboard_page(d, site):
                 f"{site}/leaderboard/", body, 1)
 
 
+FIELD_NOTES = [
+    ("first-world-problem", "A wordshaper's first-world problem", "18 December 2026",
+     "Speech-to-text turns new words back into old phrases. Three out of three, and why."),
+]
+
+
+def field_notes_page(site):
+    rows = "".join(f'<div class="entry"><a class="w" href="{s}/">{e(t)}</a> '
+                   f'<span class="pos">{e(dt)}</span><p>{e(desc)}</p></div>'
+                   for s, t, dt, desc in FIELD_NOTES)
+    body = ('<h1>Field notes</h1>'
+            '<p class="tag-line">What happens when you actually use the words.</p>'
+            '<p class="lede">Coining a word is the first step. Saying it, typing it, getting a '
+            'machine to spell it and other people to repeat it is where the practical problems '
+            'are. These notes record them as they turn up, with what helped, so the next '
+            'wordshaper meets them forewarned.</p>'
+            f'<h2>Notes <span class="count">{len(FIELD_NOTES)}</span></h2>{rows}'
+            f'<p><a class="cta" href="{REPO}/issues/new?title=Field+note:+">Suggest a field note →</a></p>')
+    return page("Field notes — Wordshaping",
+                "Practical notes on using new words: dictation, spelling, getting them repeated.",
+                f"{site}/field-notes/", body, 1)
+
+
 def dictation_page(site):
     """A field note: why dictation cannot spell a word that is not in its corpus yet."""
     ex = [("actineutral", "acting neutral"), ("actignoring", "act ignoring"), ("actihating", "activating")]
-    rows = "".join(f'<p class="field"><b><a href="../{w}/">{w}</a></b><span>heard as <i>{e(h)}</i></span></p>'
+    rows = "".join(f'<p class="field"><b><a href="../../{w}/">{w}</a></b><span>heard as <i>{e(h)}</i></span></p>'
                    for w, h in ex)
     body = (
         '<h1>A wordshaper\'s first-world problem</h1>'
-        '<p class="tag-line">Field note · 18 December 2026</p>'
+        '<p class="tag-line"><a href="../">Field notes</a> · 18 December 2026</p>'
         '<blockquote class="epi">Your text-to-speech does not compute it yet. '
         'It\'s funny how it cannot get it, but you understand.</blockquote>'
         '<p class="lede">Most wordshapers meet the same problem sooner or later. You coin a word, '
@@ -640,7 +662,7 @@ def dictation_page(site):
     return page("A wordshaper's first-world problem — Wordshaping",
                 "Why speech-to-text turns newly coined words back into old phrases: actineutral "
                 "heard as acting neutral, actignoring as act ignoring, actihating as activating.",
-                f"{site}/first-world-problem/", body, 1)
+                f"{site}/field-notes/first-world-problem/", body, 2)
 
 
 def main():
@@ -678,10 +700,18 @@ def main():
     wp.mkdir(exist_ok=True)
     (wp / "index.html").write_text(wanted_page(d, site))
     urls.insert(2, f"{site}/wanted/")
-    fp = ROOT / "first-world-problem"
-    fp.mkdir(exist_ok=True)
-    (fp / "index.html").write_text(dictation_page(site))
-    urls.append(f"{site}/first-world-problem/")
+    fn = ROOT / "field-notes"
+    (fn / "first-world-problem").mkdir(parents=True, exist_ok=True)
+    (fn / "index.html").write_text(field_notes_page(site))
+    (fn / "first-world-problem" / "index.html").write_text(dictation_page(site))
+    urls += [f"{site}/field-notes/", f"{site}/field-notes/first-world-problem/"]
+    old = ROOT / "first-world-problem"
+    old.mkdir(exist_ok=True)
+    (old / "index.html").write_text(
+        '<!doctype html><meta charset="utf-8"><title>Moved</title>'
+        f'<link rel="canonical" href="{site}/field-notes/first-world-problem/">'
+        '<meta http-equiv="refresh" content="0; url=../field-notes/first-world-problem/">'
+        '<a href="../field-notes/first-world-problem/">Moved to field notes</a>')
 
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
