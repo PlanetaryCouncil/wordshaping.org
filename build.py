@@ -179,6 +179,7 @@ def page(title, desc, canon, body, depth, jsonld=None, og_image=None):
 <a href="{up if depth else ''}">Wordshaping</a> — a lexicon of words that should already exist.<br>
 Sightings are the only thing ranked here. Add one by
 <a href="{REPO}/issues/new">opening an issue</a> or editing <code>words.json</code>.<br>
+Field note: <a href="{up}first-world-problem/">a wordshaper's first-world problem</a><br>
 On X: <a href="{X}">@wordshaping</a>
 </footer>
 </div></body>
@@ -595,6 +596,53 @@ def leaderboard_page(d, site):
                 f"{site}/leaderboard/", body, 1)
 
 
+def dictation_page(site):
+    """A field note: why dictation cannot spell a word that is not in its corpus yet."""
+    ex = [("actineutral", "acting neutral"), ("actignoring", "act ignoring"), ("actihating", "activating")]
+    rows = "".join(f'<p class="field"><b><a href="../{w}/">{w}</a></b><span>heard as <i>{e(h)}</i></span></p>'
+                   for w, h in ex)
+    body = (
+        '<h1>A wordshaper\'s first-world problem</h1>'
+        '<p class="tag-line">Field note · 18 December 2026</p>'
+        '<blockquote class="epi">Your text-to-speech does not compute it yet. '
+        'It\'s funny how it cannot get it, but you understand.</blockquote>'
+        '<p class="lede">Most wordshapers meet the same problem sooner or later. You coin a word, '
+        'say it out loud to your AI agent, and the speech-to-text turns it back into words that '
+        'already exist. Not once, not twice. On the day this note was written it happened three '
+        'times out of three.</p>'
+        f'<h2>The record</h2>{rows}'
+        '<p>Each transcription is a plausible English phrase. None of them is the word. The '
+        'agent reading the transcript still understood all three from context, which leaves '
+        'an odd division of labour: one machine cannot hear the word, the next one can read it.</p>'
+        '<h2>Why it happens</h2>'
+        '<p>Speech recognition does not only listen. It also predicts: it weighs what the sound '
+        'could be against what people usually say, and that weighting comes from the speech and '
+        'text it was trained on. A coined word is, by definition, missing from that corpus. So '
+        'the nearest familiar phrase wins. The better the coinage hides inside existing speech '
+        '(act + ignoring, acti + vating), the more confidently it gets swallowed.</p>'
+        '<p>That is the catch-22 of coining out loud. Recognition learns a word once enough '
+        'people have used it; people use it once they have seen it written down. Every new '
+        'word\'s first spoken uses are mistranscribed, which is why the original written form, '
+        'the <i>proposed</i> field on every page here, matters.</p>'
+        '<h2>What helps</h2>'
+        '<p class="field"><b>Type the coinage</b><span>Dictate the sentence, type the word. Slower, '
+        'but the first written form is the one that gets recorded.</span></p>'
+        '<p class="field"><b>Teach the dictionary</b><span>Most dictation tools accept a custom '
+        'vocabulary or personal dictionary. Add each word once you settle its spelling.</span></p>'
+        '<p class="field"><b>Trust the reader</b><span>A language model reading the transcript '
+        'can often recover the intended word from context. Check that it did before it lands in '
+        'anything permanent.</span></p>'
+        '<h2>How strong the evidence is</h2>'
+        '<p>Three out of three is a consistent demonstration, not a measurement: one speaker, one '
+        'dictation tool, one afternoon. Some newer systems spell unfamiliar words phonetically '
+        'and would do better. Tallies from other wordshapers, with the tool named, are welcome. '
+        f'<a href="{REPO}/issues/new?title=Dictation:+">Report one →</a></p>')
+    return page("A wordshaper's first-world problem — Wordshaping",
+                "Why speech-to-text turns newly coined words back into old phrases: actineutral "
+                "heard as acting neutral, actignoring as act ignoring, actihating as activating.",
+                f"{site}/first-world-problem/", body, 1)
+
+
 def main():
     d = json.loads((ROOT / "words.json").read_text())
     site = d["site"]["url"].rstrip("/")
@@ -630,6 +678,10 @@ def main():
     wp.mkdir(exist_ok=True)
     (wp / "index.html").write_text(wanted_page(d, site))
     urls.insert(2, f"{site}/wanted/")
+    fp = ROOT / "first-world-problem"
+    fp.mkdir(exist_ok=True)
+    (fp / "index.html").write_text(dictation_page(site))
+    urls.append(f"{site}/first-world-problem/")
 
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
