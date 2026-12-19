@@ -597,7 +597,7 @@ def leaderboard_page(d, site):
 
 FIELD_NOTES = [
     ("first-world-problem", "A wordshaper's first-world problem", "18 December 2026",
-     "Speech-to-text turns new words back into old phrases. Three out of three, and why."),
+     "Speech-to-text turns new words back into old phrases. Four out of four, and why."),
 ]
 
 
@@ -620,7 +620,7 @@ def field_notes_page(site):
 
 def dictation_page(site):
     """A field note: why dictation cannot spell a word that is not in its corpus yet."""
-    ex = [("actineutral", "acting neutral"), ("actignoring", "act ignoring"), ("actihating", "activating")]
+    ex = [("actineutral", "acting neutral"), ("actignoring", "act ignoring"), ("actihating", "activating"), ("hearter", "harder")]
     rows = "".join(f'<p class="field"><b><a href="../../{w}/">{w}</a></b><span>heard as <i>{e(h)}</i></span></p>'
                    for w, h in ex)
     body = (
@@ -631,11 +631,12 @@ def dictation_page(site):
         '<p class="lede">Most wordshapers meet the same problem sooner or later. You coin a word, '
         'say it out loud to your AI agent, and the speech-to-text turns it back into words that '
         'already exist. Not once, not twice. On the day this note was written it happened three '
-        'times out of three.</p>'
+        'times out of three. The next day, hearter came out as harder: four out of four.</p>'
         f'<h2>The record</h2>{rows}'
-        '<p>Each transcription is a plausible English phrase. None of them is the word. The '
+        '<p>Each transcription is a plausible English word or phrase. None of them is the coinage. The '
         'agent reading the transcript still understood all three from context, which leaves '
-        'an odd division of labour: one machine cannot hear the word, the next one can read it.</p>'
+        'an odd division of labour: one machine cannot hear the word, the next one can read it. (Hearter '
+        'needed help: the coiner typed it in afterwards.)</p>'
         '<h2>Why it happens</h2>'
         '<p>Speech recognition does not only listen. It also predicts: it weighs what the sound '
         'could be against what people usually say, and that weighting comes from the speech and '
@@ -668,8 +669,8 @@ def dictation_page(site):
         'can often recover the intended word from context. Check that it did before it lands in '
         'anything permanent.</span></p>'
         '<h2>How strong the evidence is</h2>'
-        '<p>Three out of three is a consistent demonstration, not a measurement: one speaker, one '
-        'dictation tool, one afternoon. Some newer systems spell unfamiliar words phonetically '
+        '<p>Four out of four is a consistent demonstration, not a measurement: one speaker, one '
+        'dictation tool, two days. Some newer systems spell unfamiliar words phonetically '
         'and would do better. Tallies from other wordshapers, with the tool named, are welcome. '
         f'<a href="{REPO}/issues/new?title=Dictation:+">Report one →</a></p>')
     return page("A wordshaper's first-world problem — Wordshaping",
