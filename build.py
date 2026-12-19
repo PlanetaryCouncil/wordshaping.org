@@ -173,7 +173,7 @@ def page(title, desc, canon, body, depth, jsonld=None, og_image=None):
 <style>{CSS}</style>
 </head>
 <body><div class="wrap">
-<nav><a href="{up if depth else ''}">the lexicon</a><a href="{up}leaderboard/">leaderboard</a><a href="{up}wanted/">wanted</a><a href="{up}working-table.html">working table</a><a href="{up}field-notes/">field notes</a><a href="{REPO}">source</a></nav>
+<nav><a href="{up if depth else ''}">the lexicon</a><a href="{up}leaderboard/">leaderboard</a><a href="{up}wanted/">wanted</a><a href="{up}working-table.html">working table</a><a href="{up}field-notes/">field notes</a><a href="{up}rhymes/">rhymes</a><a href="{REPO}">source</a></nav>
 {body}
 <footer>
 <a href="{up if depth else ''}">Wordshaping</a> — a lexicon of words that should already exist.<br>
@@ -679,6 +679,24 @@ def dictation_page(site):
                 f"{site}/field-notes/first-world-problem/", body, 2)
 
 
+def rhymes_page(d, site):
+    r = d.get("rhymes", {})
+    groups = r.get("favourites", [])
+    rows = "".join(
+        f'<div class="sight"><div class="when">{e(g["sound"])}</div>'
+        f'<p class="what">{" · ".join(e(p) for p in g["pairs"])}</p></div>' for g in groups)
+    n = sum(len(g["pairs"]) for g in groups)
+    body = (f'<h1>Rhymes</h1><p class="tag-line">We shape words, we find words for rhymes.</p>'
+            f'<p class="lede">{e(r.get("lede", ""))}</p>'
+            f'<h2>Favourites <span class="count">{n}</span></h2>{rows}'
+            f'<h2>What makes them legit</h2>'
+            + "".join(f'<p class="field"><b>{e(x["name"])}</b><span>{e(x["text"])}</span></p>'
+                      for x in r.get("rules", []))
+            + f'<p><a class="cta" href="{REPO}/issues/new?title=Rhyme:+">Send a rhyme →</a></p>')
+    return page("Rhymes — Wordshaping", "Favourite rhyme pairs, and what makes them work.",
+                f"{site}/rhymes/", body, 1)
+
+
 def main():
     d = json.loads((ROOT / "words.json").read_text())
     site = d["site"]["url"].rstrip("/")
@@ -714,6 +732,10 @@ def main():
     wp.mkdir(exist_ok=True)
     (wp / "index.html").write_text(wanted_page(d, site))
     urls.insert(2, f"{site}/wanted/")
+    rp = ROOT / "rhymes"
+    rp.mkdir(exist_ok=True)
+    (rp / "index.html").write_text(rhymes_page(d, site))
+    urls.append(f"{site}/rhymes/")
     fn = ROOT / "field-notes"
     (fn / "first-world-problem").mkdir(parents=True, exist_ok=True)
     (fn / "index.html").write_text(field_notes_page(site))
