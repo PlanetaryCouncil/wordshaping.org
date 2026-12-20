@@ -75,6 +75,8 @@ font-weight:700;padding:.15rem .45rem;border-radius:3px;vertical-align:2px}
 .b-wanted{background:transparent;color:var(--accent);border:1px dashed var(--accent)}
 .pos{font-style:italic;color:var(--faint);font-size:.92rem}
 .def{font-size:1.14rem;margin:0 0 1.2rem}
+.acro{list-style:none;padding:0;margin:-.4rem 0 1.4rem;font-family:Georgia,serif;font-size:1.1rem}
+.acro b{display:inline-block;width:1.4rem;color:var(--accent)}
 .cite{font-family:Georgia,serif;font-style:italic;color:var(--muted);padding-left:1rem;
 border-left:2px solid var(--line);margin:0 0 1.8rem}
 .field{margin:0 0 1.15rem;font-size:.94rem}
@@ -338,6 +340,10 @@ def word_page(w, site, d):
          f'<p class="say">{e(w["say"])}</p>',
          origin_block(w, by),
          f'<p class="def">{e(w["def"])}</p>']
+    acro = w.get("acronym", [])
+    if acro:
+        p.append('<ul class="acro">' + "".join(
+            f'<li><b>{e(a["letter"])}</b> {e(a["word"])}</li>' for a in acro) + '</ul>')
 
     im = w.get("image")
     og_image = None
