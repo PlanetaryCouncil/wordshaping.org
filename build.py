@@ -77,6 +77,8 @@ font-weight:700;padding:.15rem .45rem;border-radius:3px;vertical-align:2px}
 .def{font-size:1.14rem;margin:0 0 1.2rem}
 .acro{list-style:none;padding:0;margin:-.4rem 0 1.4rem;font-family:Georgia,serif;font-size:1.1rem}
 .acro b{display:inline-block;width:1.4rem;color:var(--accent)}
+.spectrum{columns:2 14rem;column-gap:2rem;padding-left:1.1rem;margin:0 0 1.6rem;font-family:Georgia,serif}
+.spectrum li{break-inside:avoid;margin:.15rem 0}
 .cite{font-family:Georgia,serif;font-style:italic;color:var(--muted);padding-left:1rem;
 border-left:2px solid var(--line);margin:0 0 1.8rem}
 .field{margin:0 0 1.15rem;font-size:.94rem}
@@ -371,6 +373,12 @@ def word_page(w, site, d):
             p.append(f'<p class="cite">{e(sub["cite"])}</p>')
         if sub.get("note"):
             p.append(f'<p class="field"><b>Note</b><span>{e(sub["note"])}</span></p>')
+    for sp in w.get("spectra", []):
+        p.append(f'<h2>{e(sp["title"])}</h2>')
+        if sp.get("lede"):
+            p.append(f'<p class="lede">{e(sp["lede"])}</p>')
+        p.append('<ul class="spectrum">' + "".join(
+            f'<li>{e(x)}</li>' for x in sp["items"]) + '</ul>')
     sps = w.get("specimens", [])
     if sps:
         p.append('<h2>Specimen</h2>' if len(sps) == 1 else '<h2>Specimens</h2>')
