@@ -79,6 +79,8 @@ font-weight:700;padding:.15rem .45rem;border-radius:3px;vertical-align:2px}
 .acro b{display:inline-block;width:1.4rem;color:var(--accent)}
 .spectrum{columns:2 14rem;column-gap:2rem;padding-left:1.1rem;margin:0 0 1.6rem;font-family:Georgia,serif}
 .spectrum li{break-inside:avoid;margin:.15rem 0}
+.statement{border-left:3px solid var(--accent);margin:0 0 1.6rem;padding:.2rem 0 .2rem 1.2rem;font-family:Georgia,serif}
+.statement .signed{margin:.1rem 0;font-style:italic;color:var(--muted)}
 .cite{font-family:Georgia,serif;font-style:italic;color:var(--muted);padding-left:1rem;
 border-left:2px solid var(--line);margin:0 0 1.8rem}
 .field{margin:0 0 1.15rem;font-size:.94rem}
@@ -379,6 +381,12 @@ def word_page(w, site, d):
             p.append(f'<p class="lede">{e(sp["lede"])}</p>')
         p.append('<ul class="spectrum">' + "".join(
             f'<li>{e(x)}</li>' for x in sp["items"]) + '</ul>')
+    st = w.get("statement")
+    if st:
+        p.append(f'<h2>{e(st["title"])}</h2><blockquote class="statement">'
+                 + "".join(f'<p>{e(x)}</p>' for x in st["lines"])
+                 + "".join(f'<p class="signed">{e(x)}</p>' for x in st.get("signed", []))
+                 + '</blockquote>')
     sps = w.get("specimens", [])
     if sps:
         p.append('<h2>Specimen</h2>' if len(sps) == 1 else '<h2>Specimens</h2>')

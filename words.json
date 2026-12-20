@@ -1857,7 +1857,7 @@
       "status": "new-sense",
       "gloss": "Frozen is a vague word. A frozen chicken has many levels of froziness, and which one is unknown.",
       "def": "Frozen is a vague word. A frozen chicken can have multiple levels of froziness, and the level is unknown. So frozen should never be stated flat: neither confirmed nor denied frozen, frozen with reasonable grounds to believe. Multiple options.",
-      "note": "Frozen is a multidimensional condition. Physical reality is merely one of the determining factors.",
+      "note": "Frozen, but why? Frozen is a multidimensional condition. Physical reality is merely one of the determining factors. An unqualified declaration of frozenness constitutes a potentially misleading oversimplification of the chicken’s circumstances.\n\nOverheardingly: overhearing ----> overheardingly. Frozen because it was overheard; close to allegedly frozen.",
       "spectra": [
         {
           "title": "The full spectrum of frozenness",
@@ -1972,9 +1972,247 @@
             "Physically thawed but legally frozen pending judicial review",
             "Frozen for all intents and purposes except temperature"
           ]
+        },
+        {
+          "title": "Evidential frozenness",
+          "items": [
+            "Suspected to be frozen",
+            "Reasonably suspected to be frozen",
+            "Believed to be frozen",
+            "Reasonable grounds to believe frozen",
+            "Credibly alleged to be frozen",
+            "Reportedly frozen",
+            "Apparently frozen",
+            "Ostensibly frozen",
+            "Demonstrably frozen",
+            "Independently verified as frozen",
+            "Insufficient evidence of frozenness",
+            "No evidence of unfrozenness",
+            "Frozen beyond scientific doubt",
+            "Neither confirmed nor denied frozen",
+            "Frozen according to sources familiar with the matter",
+            "Frozen according to the chicken’s own account",
+            "Indeterminate, leaning frozen"
+          ],
+          "lede": "Several dimensions remain unexplored."
+        },
+        {
+          "title": "Procedural frozenness",
+          "items": [
+            "Frozen pending investigation",
+            "Frozen pending consultation",
+            "Frozen pending further evidence",
+            "Frozen pending clarification of the definition of frozen",
+            "Frozen in accordance with established procedures",
+            "Frozen without due process",
+            "Unlawfully declared frozen",
+            "Lawfully misclassified as frozen",
+            "Frozen on procedural grounds",
+            "Frozen in principle",
+            "Frozen in perpetuity",
+            "Frozen until further notice",
+            "Frozen with immediate effect",
+            "Frozen retrospectively",
+            "Frozen prospectively",
+            "Frozen by default",
+            "Frozen by omission",
+            "Frozen through administrative error",
+            "Frozen under protest",
+            "Frozen without admission of liability"
+          ]
+        },
+        {
+          "title": "Temporal frozenness",
+          "items": [
+            "Almost frozen",
+            "Nearly frozen",
+            "Barely frozen",
+            "Still frozen",
+            "Already frozen",
+            "Not yet frozen",
+            "No longer frozen",
+            "Once frozen",
+            "Twice frozen",
+            "Intermittently frozen",
+            "Periodically frozen",
+            "Chronically frozen",
+            "Temporarily frozen",
+            "Permanently frozen",
+            "Imminently frozen",
+            "Increasingly frozen",
+            "Decreasingly frozen",
+            "Historically frozen",
+            "Ancestrally frozen",
+            "Frozen in living memory",
+            "Frozen at the time of writing"
+          ]
+        },
+        {
+          "title": "Spatial and anatomical frozenness",
+          "items": [
+            "Superficially frozen",
+            "Internally frozen",
+            "Externally frozen",
+            "Centrally frozen",
+            "Peripherally frozen",
+            "Locally frozen",
+            "Globally frozen",
+            "Uniformly frozen",
+            "Unevenly frozen",
+            "Asymmetrically frozen",
+            "Selectively frozen",
+            "Frozen to the bone",
+            "Frozen from the neck down",
+            "Frozen at the molecular level",
+            "Frozen in places",
+            "Frozen in parts unknown"
+          ]
+        },
+        {
+          "title": "Intentional and causal frozenness",
+          "items": [
+            "Deliberately frozen",
+            "Accidentally frozen",
+            "Negligently frozen",
+            "Recklessly frozen",
+            "Maliciously frozen",
+            "Premeditatedly frozen",
+            "Spontaneously frozen",
+            "Naturally frozen",
+            "Artificially frozen",
+            "Voluntarily frozen",
+            "Involuntarily frozen",
+            "Coercively frozen",
+            "Frozen under duress",
+            "Frozen in self-defence",
+            "Frozen out of necessity",
+            "Frozen for precautionary reasons",
+            "Frozen for reasons of national security",
+            "Frozen for reasons yet to be established"
+          ]
+        },
+        {
+          "title": "Linguistic frozenness",
+          "items": [
+            "Literally frozen",
+            "Figuratively frozen",
+            "Colloquially frozen",
+            "Semantically frozen",
+            "Syntactically frozen",
+            "Grammatically frozen",
+            "Etymologically frozen",
+            "Contextually frozen",
+            "Definitionally frozen",
+            "Frozen in translation",
+            "Frozen in quotation marks",
+            "So-called frozen",
+            "Frozen-ish",
+            "Frozen-adjacent",
+            "Frozen-curious",
+            "Frozen-coded",
+            "Frozen-presenting",
+            "Frozen-passing",
+            "Frozen in the broader sense of the word",
+            "Frozen within the meaning of the Act"
+          ]
+        },
+        {
+          "title": "Political and geopolitical frozenness",
+          "items": [
+            "Internationally recognised as frozen",
+            "Unilaterally declared frozen",
+            "Frozen by parliamentary majority",
+            "Frozen by ministerial discretion",
+            "Frozen by democratic mandate",
+            "Frozen by consensus",
+            "Frozen by abstention",
+            "Frozen in the public interest",
+            "Frozen in accordance with international law",
+            "Frozen in violation of international law",
+            "Frozen under emergency powers",
+            "Frozen under an undisclosed legal framework",
+            "Frozen by a rules-based international order",
+            "Frozen in a disputed territory",
+            "Frozen subject to a ceasefire",
+            "Frozen despite repeated UN resolutions"
+          ]
+        },
+        {
+          "title": "Computational frozenness",
+          "items": [
+            "Algorithmically frozen",
+            "AI-generated frozenness",
+            "AI-assisted freezing",
+            "Predictively frozen",
+            "Probabilistically frozen",
+            "Digitally frozen",
+            "Virtually frozen",
+            "Blockchain-verified frozen",
+            "Frozen on-chain",
+            "Thawed off-chain",
+            "Frozen according to preliminary modelling",
+            "Frozen with 95% confidence",
+            "Frozen due to a rounding error",
+            "Frozen according to outdated training data",
+            "Frozen as of the last available knowledge cutoff",
+            "Unable to determine frozenness due to insufficient context"
+          ]
+        },
+        {
+          "title": "Meta-frozenness",
+          "items": [
+            "Frozen by definition",
+            "Frozen by implication",
+            "Frozen by association",
+            "Frozen by analogy",
+            "Frozen by convention",
+            "Frozen by contradiction",
+            "Frozen by observation",
+            "Frozen by measurement",
+            "Frozen by the act of determining whether frozen",
+            "Frozen relative to something less frozen",
+            "Unfrozen relative to something more frozen",
+            "Frozen independently of its frozenness",
+            "Frozen despite being unfrozen",
+            "Frozen because it was declared frozen",
+            "Declared frozen because it was frozen",
+            "Frozen beyond the limitations of human language"
+          ]
+        },
+        {
+          "title": "Advanced states of uncertainty",
+          "items": [
+            "Not necessarily frozen",
+            "Not demonstrably unfrozen",
+            "Not entirely not frozen",
+            "Cannot reasonably be excluded as frozen",
+            "Cannot conclusively be established as unfrozen",
+            "More likely frozen than not frozen",
+            "Potentially previously partially frozen",
+            "Presumed formerly unfrozen",
+            "Allegedly still technically frozen",
+            "Previously believed to have been frozen",
+            "Incorrectly presumed to have never been unfrozen",
+            "Frozen to an extent yet to be determined",
+            "Frozen to a degree inconsistent with the reported degree of frozenness",
+            "Frozen for reasons unrelated to temperature"
+          ]
         }
       ],
-      "proposed": "Frozen = is a vague word"
+      "proposed": "Frozen = is a vague word",
+      "statement": {
+        "title": "Official statement on the chicken",
+        "lines": [
+          "We can neither confirm nor deny that the chicken is, was, has been, or may at some point become frozen.",
+          "There are reasonable grounds to believe that some degree of frozenness may have occurred.",
+          "The extent, duration, geographical distribution and underlying causes of that frozenness remain subject to an independent investigation.",
+          "It would be inappropriate to speculate while thawing is ongoing."
+        ],
+        "signed": [
+          "Department of Thermal Affairs and Unresolved Frozenness",
+          "Planetary Council"
+        ]
+      }
     },
     {
       "slug": "not-obviously-obvious",
