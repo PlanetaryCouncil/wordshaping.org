@@ -1,0 +1,30 @@
+<section id="mixer">
+<h2>Frozen Chicken Generator</h2>
+<p class="lede">Try “allegedly still technically frozen”. Now try “technically still allegedly frozen”. What, exactly, is still in doubt?</p>
+<p><a href="#series">The meme series ↓</a> · <a href="#spectrum">All {{count}} expressions ↓</a> · <a href="mixer.html" target="_blank" rel="noopener">Open mixer ↗</a> · <a href="mixer.html" download="Frozen-Chicken-Mixer.html">Download HTML</a> · <a href="https://github.com/PlanetaryCouncil/wordshaping.org/tree/main/frozen">GitHub</a></p>
+<iframe title="Frozen Chicken Generator" src="mixer.html" id="chicken-frame" style="width:100%;height:880px;border:0;display:block;border-radius:16px"></iframe>
+<script>
+const chickenFrame = document.getElementById('chicken-frame');
+chickenFrame.addEventListener('load', () => {
+  const main = chickenFrame.contentDocument.querySelector('main');
+  if (!main || !window.ResizeObserver) return;
+  const resize = () => chickenFrame.style.height = Math.ceil(main.getBoundingClientRect().height + 2) + 'px';
+  new ResizeObserver(resize).observe(main);
+  resize();
+});
+</script>
+</section>
+<section id="series">
+<h2>Can “frozen” be grossly offensive?</h2>
+<p>In the supermarket, “frozen” tells you which aisle. After six of our posters, it might make you think of sex with a frozen chicken. We’ve made a whole genre out of the distance between those two readings.</p>
+<blockquote class="statement"><p>Seeking consent for sex with a frozen chicken does not imply that consent is being sought.</p></blockquote>
+<p>How does that work? The character in the meme is asking. The artist is shitposting. Put “Will you marry me?” on a poster and see how many weddings you’ve booked.</p>
+<p>We know some readers may find the joke grossly offensive. What would a hypothetical judge imagine a hypothetical reasonable observer hears in that one word? We don’t know. Try reading the supermarket sign again.</p>
+<p><a href="https://independenttribunal.org/speech-offences/">Independent Tribunal on speech offences</a> · <a href="https://publications.parliament.uk/pa/ld200506/ldjudgmt/jd060719/collin-1.htm">DPP v Collins, paragraph 9</a></p>
+<p class="pos">Six satirical posters · Select a poster to read it full size</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1.25rem">
+{{posters}}
+</div>
+<p>References in the posters · <a href="https://www.legislation.gov.uk/ukpga/2026/20/section/114">Crime and Policing Act 2026, section 114</a> · <a href="https://www.legislation.gov.uk/uksi/2026/960/regulation/3">Commencement</a></p>
+</section>
+<div id="spectrum"><a href="#mixer">Back to the mixer ↑</a></div>

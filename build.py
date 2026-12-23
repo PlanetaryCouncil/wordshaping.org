@@ -306,6 +306,29 @@ def wanted_page(d, site):
                 f"{site}/wanted/", body, 1)
 
 
+def frozen_feature(w):
+    """Keep the downloadable, self-contained mixer in sync with the entry."""
+    templates = ROOT / "templates"
+    count = str(sum(len(section["items"]) for section in w["spectra"]))
+    data = json.dumps(w["spectra"], ensure_ascii=False).replace("<", r"\u003c")
+    mixer = (templates / "mixer.html").read_text().replace("{{count}}", count)
+    (ROOT / "frozen" / "mixer.html").write_text(mixer.replace("{{groups}}", data))
+    posters = [
+        ("law", 1122, 1402, "The law has changed", "Mock awareness notice with a bagged frozen chicken and a reference to section 114."),
+        ("exemption", 1122, 1402, "Exemption requested", "A frozen chicken requests an exemption on the grounds that it cannot consent."),
+        ("prohibition", 1122, 1402, "Opposition and endorsement", "A chicken and a proscription file illustrate the difference between questioning a prohibition and endorsing an act."),
+        ("disclaimers", 1024, 1536, "A disclaimer to the disclaimer", "A glitching Union Jack above increasingly elaborate disclaimers about political speech and a fictional request for consent."),
+        ("contemporary-standards", 1448, 2048, "Contemporary standards", "An octopus judge, a rabbit and a flamingo consider whether repeating the joke changes the culture."),
+        ("madman", 1122, 1402, "The Madman Paradox", "A flamingo posts something unhinged so people will take him more seriously."),
+    ]
+    gallery = "".join(
+        f'<figure style="margin:0"><a href="{slug}.webp"><img src="{slug}.webp" '
+        f'width="{width}" height="{height}" loading="lazy" alt="{e(alt)}"></a>'
+        f'<figcaption>{n:02} · {e(title)}</figcaption></figure>'
+        for n, (slug, width, height, title, alt) in enumerate(posters, 1))
+    return (templates / "frozen.html").read_text().replace("{{count}}", count).replace("{{posters}}", gallery)
+
+
 def word_page(w, site, d):
     canon = f'{site}/{w["slug"]}/'
     s = w.get("score")
@@ -377,6 +400,8 @@ def word_page(w, site, d):
             p.append(f'<p class="cite">{e(sub["cite"])}</p>')
         if sub.get("note"):
             p.append(f'<p class="field"><b>Note</b><span>{e(sub["note"])}</span></p>')
+    if w["slug"] == "frozen":
+        p.append(frozen_feature(w))
     for sp in w.get("spectra", []):
         p.append(f'<h2>{e(sp["title"])}</h2>')
         if sp.get("lede"):

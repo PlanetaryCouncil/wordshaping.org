@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frozen Chicken Generator · Wordshaping</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ee;color:#122f3b;font:16px/1.45 system-ui,sans-serif}main{max-width:930px;margin:auto;padding:24px}header,footer,.bar,.buttons{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,footer,.tag,label,.bar{font:700 12px/1.5 monospace;text-transform:uppercase;letter-spacing:1px}header{border-bottom:2px solid;padding-bottom:12px}a{color:inherit;text-underline-offset:4px}h1{font: bold clamp(32px,5.6vw,56px)/1.1 Georgia,serif;letter-spacing:-.05em;margin:26px 0 20px}
+article{position:relative;background:#d2f1f7;border:2px solid;border-radius:18px;padding:30px;display:grid;grid-template-columns:1fr 26%;gap:16px;align-items:center;min-height:282px;box-shadow:0 5px #122f3b}
+svg{width:100%}.tag{background:#fff9;padding:6px 10px;display:inline-block;border-radius:6px;letter-spacing:.6px}h2{font: bold clamp(26px,4vw,39px)/1.14 Georgia,serif;letter-spacing:-.03em;margin:17px 0;overflow-wrap:anywhere;text-wrap:balance}p{margin:0;font-size:15px}button,select{font:600 16px system-ui;border:1.6px solid #122f3b;color:inherit;border-radius:9px;background:#fffdf8;cursor:pointer;padding:12px}button:hover,select:hover{background:#fff2bd}button:active{transform:translateY(2px)}:focus-visible{outline:3px solid #067aae;outline-offset:3px}.buttons{justify-content:flex-start;margin:23px 0 26px}#draw{background:#ffda45;flex:1;font-size:18px}#draw:hover{background:#ffca16}#copy{min-width:130px}.bar{border-top:1px solid #9aa9a9;padding-top:14px}.bar button{font-size:14px;background:none;border:none;text-decoration:underline;text-underline-offset:3px;padding:5px}
+#controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}select{display:block;margin-top:5px;width:100%;font-weight:500}footer{margin-top:27px;border-top:1px solid;padding:16px 0;font-size:11px}details{font-size:14px;margin:20px 0}summary{cursor:pointer;font-weight:600}details p{margin:10px 0}textarea{width:100%;height:90px;font:inherit}
+@media(max-width:620px){main{padding:16px}article{display:block;padding:18px;min-height:0}svg{position:absolute;width:78px;right:10px;top:5px}.tag{max-width:calc(100% - 70px);font-size:10px}h2{margin-top:40px}#controls{grid-template-columns:repeat(2,minmax(0,1fr))}header,footer{font-size:10px}.buttons{gap:8px}#copy{min-width:95px}#draw{font-size:16px}}
+
+nav{display:flex;gap:5px;margin:0 0 16px}nav button{flex:1;font-size:15px}nav button[aria-pressed=true]{background:#122f3b;color:white}
+#filter{display:grid;grid-template-columns:1fr 1fr;gap:12px}#search{display:block;border:1.6px solid;border-radius:9px;font:16px system-ui;width:100%;padding:12px;background:#fffdf8;margin-top:5px;color:inherit}#list{margin:14px 0;max-height:265px;overflow:auto;border:1px solid #9aa9a9;border-radius:10px}#list button{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid #d1dcd9;font-size:15px}#list button[aria-current=true]{background:#d2f1f7}#total{font-weight:bold}button:disabled{opacity:.55;cursor:default}summary{padding:5px 0}#sourceMode p{font-size:14px;margin:12px 0}
+@media(max-width:600px){#filter{grid-template-columns:1fr}nav button{padding:10px 4px;font-size:14px}}
+#pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}#pair label{min-width:0}#pair select{margin-bottom:10px}#trail{display:flex;align-items:center;gap:12px;margin-bottom:18px}#trail button{padding:6px 12px;font-size:14px}#trail small{margin-left:auto}#remix{background:#d2f1f7}article>div{min-width:0}#reason{overflow-wrap:anywhere}nav button{min-width:0}
+@media(max-width:600px){#pair{grid-template-columns:1fr}#trail{gap:6px}#trail small{font-size:11px}#remix{width:100%}nav button{font-size:13px}}
+
+/* Reserve the same space for every draw, including long source notes. */
+html{scrollbar-gutter:stable}
+article{height:344px;grid-template-rows:minmax(0,1fr);padding:24px}
+article>div{display:grid;height:100%;grid-template-rows:42px minmax(0,1fr) 72px;gap:8px;align-items:start}
+#status{justify-self:start;align-self:center}
+#phrase,#reason{margin:0;height:100%;min-height:0;overflow:auto;overflow-wrap:anywhere}
+#phrase{line-height:1.14;text-wrap:balance}
+#reason{line-height:1.36}
+.buttons{display:grid;grid-template-columns:minmax(0,1fr) 165px 135px;grid-template-rows:58px;align-items:stretch}
+.buttons button{min-width:0;padding:6px;line-height:1.18}
+.buttons:has(#remix[hidden]){grid-template-columns:minmax(0,1fr) 135px}
+#list{height:265px}
+@media(max-width:700px){
+.buttons{grid-template-columns:minmax(0,1fr) 112px 94px;gap:6px}
+#draw,#copy,#remix{min-width:0;font-size:15px}
+.buttons:has(#remix[hidden]){grid-template-columns:minmax(0,1fr) 94px}
+}
+@media(max-width:620px){
+article{height:352px;padding:14px 16px}
+article>div{grid-template-rows:60px minmax(0,1fr) 80px;gap:7px}
+#reason{font-size:14px}
+#status{max-width:calc(100% - 70px);line-height:1.3}
+#phrase{font-size:clamp(26px,6.5vw,32px)}
+}
+@media(max-width:430px){
+.buttons{grid-template-columns:minmax(0,1fr) 28% 24%;grid-template-rows:62px}
+#draw,#copy,#remix{font-size:14px}
+#trail small{font-size:10px}
+}
+.embedded main{padding:12px 8px}.embedded header,.embedded h1,.embedded footer{display:none}.embedded{scrollbar-gutter:auto}.embedded body{background:transparent}
+@media(max-width:350px){#trail{gap:4px}#trail button{padding:6px;font-size:12px}#trail small{font-size:10px}nav button{font-size:12px}}
+</style>
+<main>
+<header><a href="https://wordshaping.org/frozen/">Wordshaping.org</a><span>Department of Thermal Affairs</span></header>
+<h1>Frozen Chicken Generator</h1>
+<nav aria-label="Generator mode"><button id="custom" aria-pressed="true">Mix modifiers</button><button id="original" aria-pressed="false">Lexicon · 336</button><button id="combine" aria-pressed="false">Mix entries</button></nav><div id="trail"><button id="back">← Back</button><button id="forward">Forward →</button><small id="step"></small></div>
+<article>
+<div aria-live="polite"><div class="tag" id="status"></div><h2 id="phrase">The chicken is officially unfrozen pending judicial review.</h2><p id="reason"></p></div>
+<svg viewBox="0 0 220 220" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="110" cy="198" rx="94" ry="10" fill="#99d5e4"/>
+<g stroke="#112f3c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#85cee2" d="M18 49L52 17H186L205 47V172L175 196H18Z"/>
+<path fill="#eaffff" d="M18 49L52 17H186L175 49Z"/><path d="M175 49V196M175 49L202 40" fill="none"/>
+<rect x="18" y="49" width="157" height="147" rx="9" fill="#b6ebf7"/>
+<path fill="#fd6557" d="M66 79Q37 49 63 51Q71 20 85 48Q110 30 98 65Z"/>
+<path fill="#fffdf2" d="M146 130Q181 86 163 82L146 99Q157 62 137 82L126 104C116 62 99 55 77 60Q52 66 55 100C33 160 72 174 103 174Q150 174 146 130Z"/>
+<path fill="#ffb737" d="M56 88L32 100L56 105Z"/><path fill="#fc6256" d="M56 105Q40 119 54 123Q68 121 56 105"/>
+<circle cx="74" cy="85" r="4" fill="#112f3c"/><path d="M65 77L82 80M95 118Q112 104 135 130Q126 155 102 145Q89 140 95 118" fill="#fffdf2"/>
+<path d="M30 65V82M31 172V184H57M186 74V105M151 57L127 81M155 69L103 121" stroke="white" stroke-width="6" opacity=".74"/>
+</g></svg>
+</article>
+<div class="buttons"><button id="draw">Generate another ↻</button><button id="remix" hidden>Mix this entry</button><button id="copy">Copy text</button></div>
+<textarea id="manual" hidden readonly aria-label="Select and copy this sentence"></textarea>
+<section id="sourceMode" hidden>
+<div class="bar"><span id="total" aria-live="polite"></span><button id="clear">Clear filters</button></div>
+<div id="filter"><label>Category<select id="group"></select></label><label>Find an entry<input id="search" type="search" placeholder="Try Hamas or Israel says"></label></div>
+<div id="list" aria-label="Original entries"></div>
+<p>Select one of 336 entries and choose “Mix this entry” to keep it as your first phrase.</p></section>
+<section id="pairMode" hidden>
+<div class="bar"><span>Mix two lexicon entries</span><button id="shuffle">Randomise both</button></div>
+<div id="pair">
+<div><label>First category<select id="ga"></select></label><label>First entry<select id="ea"></select></label></div>
+<div><label>Second category<select id="gb"></select></label><label>Second entry<select id="eb"></select></label></div>
+</div>
+<p>Keep a phrase or choose Random within either category. Where possible the two phrases share one “frozen”. Otherwise you get two competing reports.</p>
+<details><summary>Show me an example</summary><p>“Allegedly frozen” + “Frozen pending investigation” gives “Allegedly frozen pending investigation”. The mixer replaces the first standalone “frozen” with the second entry when possible. Otherwise it shows both side by side.</p></details><button id="modify" style="margin:12px 0">Add modifiers to this mix →</button></section>
+<section id="mixMode"><div class="bar"><span>Choose your ingredients</span><button id="reset">Reset all</button></div>
+<p>Build a sentence around a core state. Pick a value to keep it or leave it on Random. Attributions are fictional.</p>
+<div id="controls"></div>
+<details><summary>Who decides what works?</summary><p>Fixed rules flag repeated prefixes and “over” with “under” as unworkable. You can disagree. Every result can be copied.</p></details><details><summary>How frozen is frozen?</summary><p>Read the prefixes from right to left. “Semi-unfrozen” means partly unfrozen. “Un-semifrozen” denies that the chicken is partly frozen. It leaves the actual temperature unresolved.</p><p>“Workable” means a plain reading is available. “Sufficiently inappropriate” marks wordplay. “Unworkable” flags repeated or opposing prefixes under a single standard. These are editorial judgements. A second freeze could give “re-refrozen” a perfectly good defence.</p><p>Try a second or third prefix for more complications. Each draw uses up to three prefixes, so this edition is finite.</p></details>
+</section><details><summary>Official statement on the chicken</summary><p>We can neither confirm nor deny that the chicken is, was, has been, or may at some point become frozen.</p><p>There are reasonable grounds to believe that some degree of frozenness may have occurred.</p><p>The extent, duration, geographical distribution and underlying causes of that frozenness remain subject to an independent investigation.</p><p>It would be inappropriate to speculate while thawing is ongoing.</p><p>Department of Thermal Affairs and Unresolved Frozenness</p><p>Planetary Council</p></details><footer><span>Department of Thermal Affairs and Unresolved Frozenness</span><a href="https://wordshaping.org/frozen/">Explore the lexicon ↗</a></footer>
+</main>
+<script>
+'use strict';
+if(typeof window!=='undefined'&&window.self!==window.top)document.documentElement.classList.add('embedded');
+const by=id=>document.getElementById(id);
+const prefixes=['','semi','un','pseudo','re','over','under','quasi','hyper','mis','pre'];
+const fields=[
+ ['Evidence',['','Hamas says','Israel says','according to the Hamas-run Gaza Health Ministry','allegedly','reportedly','apparently','presumably','officially','demonstrably','arguably','hypothetically','technically','allegedly still technically','technically still allegedly','overheardingly','neither confirmed nor denied'], '*'],
+ ['Core state',['frozen','thawed','chilled','defrosted','freezing','thawing'],'frozen'],
+ ['Qualification',['','pending judicial review','just in case','according to the chicken','under protest','until further notice','beyond reasonable doubt','by executive order','for the purposes of inadequately sufficient satire','according to sources familiar with the freezer','without prejudice','for reasons unrelated to temperature','on the balance of probabilities','by popular demand'],'*'],
+ ['Outer prefix',prefixes,'*'],['Middle prefix',prefixes,''],['Inner prefix',prefixes,'']
+];
+const inputs=fields.map(([title,options,initial],i)=>{
+ const label=document.createElement('label'),s=document.createElement('select');
+ label.textContent=title;s.add(new Option('Random','*'));
+ options.forEach(v=>s.add(new Option(v?v+(i>=3?'-':''):'None',v)));
+ s.value=initial;label.append(s);by('controls').append(label);
+ s.onchange=()=>{current[i]=s.value==='*'?pick(options):s.value;render()};
+ return s
+});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let base='';let current=['officially','frozen','pending judicial review','un','',''];
+function build(values){
+ const [e,state,end,...rest]=values,p=rest.filter(Boolean);
+ let word=state;
+ for(let i=p.length-1;i>=0;i--){
+ const join=i===p.length-1&&['un','re','semi','over','under','pre','mis'].includes(p[i]);
+ word=p[i]+(join?'':'-')+word;
+ }
+ const attributed=e==='Israel says'||e==='Hamas says';
+ const ministry=e==='according to the Hamas-run Gaza Health Ministry';
+ const subject=attributed?e+' the chicken is':ministry?'According to the Hamas-run Gaza Health Ministry, the chicken is':'The chicken is';
+ let line=[subject,attributed||ministry?'':e,word,end].filter(Boolean).join(' ')+'.';
+ if(base){
+   let phrase=base;
+   const token=/\bfrozen\b/i;
+   if(token.test(base))phrase=base.replace(token,x=>x==='Frozen'?word[0].toUpperCase()+word.slice(1):word);
+   else if(word!=='frozen')phrase+=' — '+word;
+   if(e)phrase=(attributed||ministry?subject:e[0].toUpperCase()+e.slice(1))+' '+phrase.replace(/^(Frozen|Thawed|Indeterminate|Partially)\b/,x=>x.toLowerCase());
+   line=phrase+(end?' '+end:'');
+ }
+ let verdict='Sufficiently inappropriate',why='The qualification leaves the temperature open to interpretation.';
+ if(new Set(p).size<p.length){verdict='Unworkable';why='A prefix repeats. Specify a second event or remove one copy.'}
+ else if(p.includes('under')&&p.includes('over')){verdict='Unworkable';why='Try two locations instead. Overfrozen at the edges, underfrozen at the centre.'}
+ else if(attributed||ministry)why='A satirical remix of the political and geopolitical category.';
+ else if(end==='according to the chicken')why='The sole witness is also the subject of the investigation.';
+ else if(end==='pending judicial review')why='The court has yet to rule on the temperature.';
+ else if(end==='just in case')why='A precautionary measure. The precise precaution remains unclear.';
+ else if(p.length>1)why='Start with the prefix nearest the core. Each prefix to its left modifies the result.';
+ else if(p.some(v=>['quasi','pseudo','hyper','mis'].includes(v)))why='The prefix is doing more work than the thermometer.';
+ else if(e==='overheardingly'||e==='allegedly still technically'||e==='technically still allegedly'||e==='neither confirmed nor denied')why='The evidence is getting colder.';
+ else if(!end){verdict='Workable';why='A straightforward reading is available.'}
+ return [line,verdict,why];
+}
+function render(){
+ const [line,v,w]=build(current);
+ by('phrase').textContent=line;by('status').textContent=v;by('reason').textContent=base?'Starting phrase · '+base:w;
+ by('manual').hidden=true;by('copy').textContent='Copy text';
+ by('draw').textContent=inputs.some(s=>s.value==='*')?'Generate another ↻':'Randomise evidence ↻';
+}
+function draw(){
+ if(!inputs.some(s=>s.value==='*'))inputs[0].value='*';
+ const old=by('phrase').textContent;
+ for(let n=0;n<30;n++){
+ current=inputs.map((s,i)=>s.value==='*'?pick(fields[i][1]):s.value);
+ if(build(current)[0]!==old)break;
+ }
+ render()
+}
+by('draw').onclick=()=>lexical?randomEntry():draw();
+by('reset').onclick=()=>{base="";inputs.forEach((s,i)=>s.value=fields[i][2]);draw()};
+by('copy').onclick=async()=>{
+ const line=by('phrase').textContent;
+ try{await navigator.clipboard.writeText(line)}
+ catch{
+ const box=by('manual');box.value=line;box.hidden=false;box.select();
+ try{if(!document.execCommand('copy'))return}catch{return}
+ box.hidden=true
+ }
+ by('copy').textContent='Copied ✓'
+};
+const groups=[{"title": "The full spectrum of frozenness", "lede": "Whenever someone uses the word frozen, send them to this list: for completeness, and for removing ambiguity.", "items": ["Prefrozen", "Freezing", "Semifrozen", "Partially frozen", "Frozen", "Deep-frozen", "Permafrozen", "Superfrozen", "Overfrozen", "Underfrozen", "Defreezing", "Defrozen", "Postfrozen", "Unfreezing", "Unfrozen", "Thawing", "Semithawed", "Partially thawed", "Thawed", "Dethawing", "Dethawed", "Unthawing", "Unthawed", "Postthawed", "Postdethawed", "Postunthawed", "Refreezing", "Refrozen", "Rethawed", "Reunfrozen", "Redefrozen", "Redethawed", "Reunthawed", "Previously frozen", "Formerly frozen", "Formally frozen", "Informally frozen", "Never frozen", "Potentially frozen", "Possibly frozen", "Plausibly frozen", "Hypothetically frozen", "Counterfactually frozen", "Allegedly frozen", "Overheardingly frozen", "Presumably frozen", "Technically frozen", "Theoretically frozen", "Practically frozen", "Physically frozen", "Metaphysically frozen", "Scientifically frozen", "Statistically frozen", "Philosophically frozen", "Epistemologically frozen", "Ontologically frozen", "Emotionally frozen", "Spiritually frozen", "Financially frozen", "Administratively frozen", "Bureaucratically frozen", "Constitutionally frozen", "Ceremonially frozen", "Illegally frozen", "Legally frozen", "Physically thawed but legally frozen", "Legally frozen pending judicial review", "Thermodynamically ambiguous", "Ambiguously frozen", "Semi-ambiguously frozen", "Factually frozen", "Thermodynamically frozen", "Objectively frozen", "Subjectively frozen", "Fictionally frozen", "Frozen by legal fiction", "De jure frozen", "De facto unfrozen", "Judicially frozen", "Democratically frozen", "Politically frozen", "Politically correctly frozen", "Diplomatic immunity from freezing", "GDPR-compliant frozen", "ISO-certified frozen", "ESG-compliant frozen", "LGBTQ+-compliant frozen", "Diversity-approved frozen", "Inclusively frozen", "Gender-neutrally frozen", "Self-identified as frozen", "Frozen by mutual consent", "Frozen by popular demand", "Frozen by executive order", "Frozen beyond reasonable doubt", "Frozen on the balance of probabilities", "Frozen until proven otherwise", "Innocent until proven frozen", "Frozen without prejudice", "Frozen subject to appeal", "Provisionally unfrozen", "Retroactively refrozen", "Quantum-mechanically frozen", "Simultaneously frozen and unfrozen", "Institutionally recognised as frozen", "Legally frozen but factually unfrozen", "Physically thawed but legally frozen pending judicial review", "Frozen for all intents and purposes except temperature", "Blatantly frozen", "Plainly frozen", "Obviously frozen", "Plainly and obviously frozen", "Blatantly and unmistakably frozen", "Blatantly yet dubiously frozen", "Quietly frozen", "Loudly frozen", "Obligatorily frozen", "Optionally frozen", "Conditionally frozen", "Revocably frozen", "Irrevocably frozen", "Exempt from freezing", "Grandfathered into frozenness", "Thud-verified frozen", "Knuckle-tested frozen", "Drip-free frozen", "Condensation-adjacent", "Frost-rimed", "Freezer-burnt beyond recognition", "FIFO-frozen", "LIFO-frozen", "Shrinkage-frozen", "Recall-frozen", "Customs-held frozen", "Markdown-frozen", "Write-off frozen", "Schrödinger-defrosted", "Pre-emptively thawed", "Retconned as frozen", "Canonically frozen", "Non-canonically frozen", "Seasonally frozen (in spirit)", "Docket-frozen", "Audit-frozen", "Hearsay-frozen", "Rumor-frozen", "Leaked-as-frozen", "Redacted-frozen", "Footnoted-frozen", "Unverified-frozen", "Double-checked-frozen", "Over-explained-frozen"]}, {"title": "Evidential frozenness", "items": ["Suspected to be frozen", "Reasonably suspected to be frozen", "Believed to be frozen", "Reasonable grounds to believe frozen", "Credibly alleged to be frozen", "Reportedly frozen", "Apparently frozen", "Ostensibly frozen", "Demonstrably frozen", "Independently verified as frozen", "Insufficient evidence of frozenness", "No evidence of unfrozenness", "Frozen beyond scientific doubt", "Neither confirmed nor denied frozen", "Frozen according to sources familiar with the matter", "Frozen according to the chicken’s own account", "Indeterminate, leaning frozen"], "lede": "Several dimensions remain unexplored."}, {"title": "Procedural frozenness", "items": ["Frozen pending investigation", "Frozen pending consultation", "Frozen pending further evidence", "Frozen pending clarification of the definition of frozen", "Frozen in accordance with established procedures", "Frozen without due process", "Unlawfully declared frozen", "Lawfully misclassified as frozen", "Frozen on procedural grounds", "Frozen in principle", "Frozen in perpetuity", "Frozen until further notice", "Frozen with immediate effect", "Frozen retrospectively", "Frozen prospectively", "Frozen by default", "Frozen by omission", "Frozen through administrative error", "Frozen under protest", "Frozen without admission of liability"]}, {"title": "Temporal frozenness", "items": ["Almost frozen", "Nearly frozen", "Barely frozen", "Still frozen", "Already frozen", "Not yet frozen", "No longer frozen", "Once frozen", "Twice frozen", "Intermittently frozen", "Periodically frozen", "Chronically frozen", "Temporarily frozen", "Permanently frozen", "Imminently frozen", "Increasingly frozen", "Decreasingly frozen", "Historically frozen", "Ancestrally frozen", "Frozen in living memory", "Frozen at the time of writing"]}, {"title": "Spatial and anatomical frozenness", "items": ["Superficially frozen", "Internally frozen", "Externally frozen", "Centrally frozen", "Peripherally frozen", "Locally frozen", "Globally frozen", "Uniformly frozen", "Unevenly frozen", "Asymmetrically frozen", "Selectively frozen", "Frozen to the bone", "Frozen from the neck down", "Frozen at the molecular level", "Frozen in places", "Frozen in parts unknown"]}, {"title": "Intentional and causal frozenness", "items": ["Deliberately frozen", "Accidentally frozen", "Negligently frozen", "Recklessly frozen", "Maliciously frozen", "Premeditatedly frozen", "Spontaneously frozen", "Naturally frozen", "Artificially frozen", "Voluntarily frozen", "Involuntarily frozen", "Coercively frozen", "Frozen under duress", "Frozen in self-defence", "Frozen out of necessity", "Frozen for precautionary reasons", "Frozen for reasons of national security", "Frozen for reasons yet to be established"]}, {"title": "Linguistic frozenness", "items": ["Literally frozen", "Figuratively frozen", "Colloquially frozen", "Semantically frozen", "Syntactically frozen", "Grammatically frozen", "Etymologically frozen", "Contextually frozen", "Definitionally frozen", "Frozen in translation", "Frozen in quotation marks", "So-called frozen", "Frozen-ish", "Frozen-adjacent", "Frozen-curious", "Frozen-coded", "Frozen-presenting", "Frozen-passing", "Frozen in the broader sense of the word", "Frozen within the meaning of the Act"]}, {"title": "Political and geopolitical frozenness", "items": ["Internationally recognised as frozen", "Unilaterally declared frozen", "Frozen by parliamentary majority", "Frozen by ministerial discretion", "Frozen by democratic mandate", "Frozen by consensus", "Frozen by abstention", "Frozen in the public interest", "Frozen in accordance with international law", "Frozen in violation of international law", "Frozen under emergency powers", "Frozen under an undisclosed legal framework", "Frozen by a rules-based international order", "Frozen in a disputed territory", "Frozen subject to a ceasefire", "Frozen despite repeated UN resolutions", "Hamas says frozen", "Israel says frozen", "Frozen according to the Hamas-run Gaza Health Ministry", "Reportedly frozen by Tel Aviv", "Diplomatically contested frozen", "Sanction-frozen", "Embargo-frozen", "Border-delayed frozen", "Checkpoint-chilled"]}, {"title": "Computational frozenness", "items": ["Algorithmically frozen", "AI-generated frozenness", "AI-assisted freezing", "Predictively frozen", "Probabilistically frozen", "Digitally frozen", "Virtually frozen", "Blockchain-verified frozen", "Frozen on-chain", "Thawed off-chain", "Frozen according to preliminary modelling", "Frozen with 95% confidence", "Frozen due to a rounding error", "Frozen according to outdated training data", "Frozen as of the last available knowledge cutoff", "Unable to determine frozenness due to insufficient context"]}, {"title": "Meta-frozenness", "items": ["Frozen by definition", "Frozen by implication", "Frozen by association", "Frozen by analogy", "Frozen by convention", "Frozen by contradiction", "Frozen by observation", "Frozen by measurement", "Frozen by the act of determining whether frozen", "Frozen relative to something less frozen", "Unfrozen relative to something more frozen", "Frozen independently of its frozenness", "Frozen despite being unfrozen", "Frozen because it was declared frozen", "Declared frozen because it was frozen", "Frozen beyond the limitations of human language"]}, {"title": "Advanced states of uncertainty", "items": ["Not necessarily frozen", "Not demonstrably unfrozen", "Not entirely not frozen", "Cannot reasonably be excluded as frozen", "Cannot conclusively be established as unfrozen", "More likely frozen than not frozen", "Potentially previously partially frozen", "Presumed formerly unfrozen", "Allegedly still technically frozen", "Technically still allegedly frozen", "Previously believed to have been frozen", "Incorrectly presumed to have never been unfrozen", "Frozen to an extent yet to be determined", "Frozen to a degree inconsistent with the reported degree of frozenness", "Frozen for reasons unrelated to temperature"]}];
+const entries=groups.flatMap((g,index)=>g.items.map(text=>({text,index})));
+let lexical=true,matches=[],selected=null;
+const group=by('group'),search=by('search'),list=by('list');
+group.add(new Option('All categories · '+entries.length,''));
+groups.forEach((g,i)=>group.add(new Option(g.title+' · '+g.items.length,String(i))));
+function display(item){
+ selected=item;by('remix').disabled=!item;
+ by('copy').textContent='Copy text';by('manual').hidden=true;
+ by('phrase').textContent=item?item.text:'No matching entries';
+ by('status').textContent=item?'Original · '+(entries.indexOf(item)+1)+' / '+entries.length:'Lexicon';
+ by('reason').textContent=item?groups[item.index].title:'Clear the filters or try another spelling.';
+ by('draw').disabled=matches.length<2;by('copy').disabled=!item;
+ by('draw').textContent=matches.length===1?'One match':'Draw another ↻';
+ for(const b of list.children)b.setAttribute('aria-current',String(b.textContent===item?.text));
+}
+function randomEntry(){if(matches.length>1)display(pick(matches.filter(x=>x!==selected)))}
+function filterEntries(){
+ const query=search.value.trim().toLowerCase();
+ matches=entries.filter(x=>(group.value===''||x.index===Number(group.value))&&x.text.toLowerCase().includes(query));
+ by('total').textContent=matches.length+' of '+entries.length+' entries';
+ list.replaceChildren();
+ for(const x of matches){
+ const b=document.createElement('button');b.textContent=x.text;b.onclick=()=>{display(x);record();if(by('phrase').getBoundingClientRect().top<0)by('phrase').closest('article').scrollIntoView({block:'start'})};list.append(b)
+ }
+ list.scrollTop=0;
+ display(matches.includes(selected)?selected:matches[0])
+}
+
+let view='original',pair=[],cursor=-1,trail=[],lastScroll=0;
+const cats=[by('ga'),by('gb')],choices=[by('ea'),by('eb')];
+function fill(i){
+ const box=choices[i];box.replaceChildren();box.add(new Option('Random','*'));
+ entries.forEach((x,n)=>{if(!cats[i].value||x.index===Number(cats[i].value))box.add(new Option(x.text,String(n)))});
+ box.value='*'
+}
+function pool(i){return entries.filter(x=>cats[i].value===''||x.index===Number(cats[i].value))}
+function blend(a,b){
+ const slot=/\bfrozen\b/i;
+ const lower=t=>/^(Hamas|Israel|AI|ISO|ESG|GDPR|LGBTQ|FIFO|LIFO|Schrödinger)\b/.test(t)?t:t[0].toLowerCase()+t.slice(1);
+ if(slot.test(a)&&slot.test(b)&&a!=='Frozen'&&b!=='Frozen'&&!/^(Hamas |Israel says )/.test(b)&&!/-frozen|frozen-/i.test(a+b)){
+   const result=a.replace(slot,(_,i)=>i===0?b:lower(b));
+   if(result!==a&&result!==b)return result
+ }
+ return '“'+a+'” vs “'+b+'”';
+}
+function paintPair(){
+ by('phrase').textContent=blend(pair[0].text,pair[1].text);
+ by('status').textContent=by('phrase').textContent.startsWith('“')?'Side by side':'Merged entries';
+ by('reason').textContent=pair.map(x=>x.text).join('  +  ');
+ by('manual').hidden=true;by('copy').textContent='Copy text';
+ by('draw').textContent=choices.every(c=>c.value!=='*')?'Swap order ⇄':'Mix again ↻';
+}
+function roll(){
+ const fixed=choices.map(c=>entries[c.value]);
+ const prev=pair;
+ pair=fixed.map((x,i)=>x||pick(pool(i).filter(y=>y!==fixed[1-i]&&y!==prev[i])));
+ if(pair[0]===pair[1]&&!fixed[1])pair[1]=pick(pool(1).filter(y=>y!==pair[0]));
+ paintPair()
+}
+cats.forEach((c,i)=>{
+ c.add(new Option('All categories',''));groups.forEach((g,n)=>c.add(new Option(g.title,String(n))));
+ fill(i);c.onchange=()=>{fill(i);roll()};choices[i].onchange=roll;
+});
+function mode(name,restore=false){
+ if(view==='original')lastScroll=list.scrollTop;
+ view=name;lexical=name==='original';
+ by('sourceMode').hidden=!lexical;by('mixMode').hidden=name!=='custom';by('pairMode').hidden=name!=='combine';
+ by('remix').hidden=!lexical;
+ for(const id of ['original','combine','custom'])by(id).setAttribute('aria-pressed',String(name===id));
+ by('draw').disabled=by('copy').disabled=false;
+ if(lexical){filterEntries();list.scrollTop=lastScroll}
+ else if(name==='custom')render();
+ else if(restore||pair.length)paintPair();else roll()
+}
+function startPair(){
+ if(!selected)return;
+ cats[0].value=String(selected.index);fill(0);choices[0].value=String(entries.indexOf(selected));
+ cats[1].value='';fill(1);pair=[];mode('combine');
+}
+by('original').onclick=()=>mode('original');
+by('custom').onclick=()=>mode('custom');
+by('combine').onclick=()=>lexical&&selected?startPair():mode('combine');
+by('remix').onclick=startPair;
+by('shuffle').onclick=()=>{cats.forEach((c,i)=>{c.value='';fill(i)});roll()};
+by('modify').onclick=()=>{
+ base=by('phrase').textContent;
+ current=['','frozen','just in case','','',''];
+ inputs.forEach((s,i)=>s.value=current[i]);mode('custom')
+};
+by('draw').onclick=()=>{
+ if(lexical)return randomEntry();
+ if(view==='custom')return draw();
+ if(choices.some(c=>c.value==='*'))return roll();
+ const cv=cats.map(c=>c.value).reverse(),ev=choices.map(c=>c.value).reverse();
+ cats.forEach((c,i)=>{c.value=cv[i];fill(i);choices[i].value=ev[i]});roll()
+};
+group.onchange=filterEntries;search.oninput=filterEntries;
+by('clear').onclick=()=>{group.value='';search.value='';filterEntries()};
+function updateTrail(){
+ by('back').disabled=cursor<=0;by('forward').disabled=cursor>=trail.length-1;
+ by('step').textContent='Session · '+(cursor+1)+' / '+trail.length
+}
+function record(typing=false){
+ const item={view,selected,group:group.value,q:search.value,pos:lexical?list.scrollTop:lastScroll,base,current:current.slice(),settings:inputs.map(x=>x.value),cats:cats.map(x=>x.value),choices:choices.map(x=>x.value),pair:pair.slice(),typing};
+ if(typing&&trail[cursor]?.typing&&cursor===trail.length-1)cursor--;
+ trail.splice(cursor+1);trail.push(item);cursor++;updateTrail()
+}
+function go(delta){
+ const item=trail[cursor+delta];if(!item)return;
+ cursor+=delta;selected=item.selected;group.value=item.group;search.value=item.q;
+ base=item.base;current=item.current.slice();pair=item.pair.slice();
+ inputs.forEach((x,i)=>x.value=item.settings[i]);
+ cats.forEach((x,i)=>{x.value=item.cats[i];fill(i);choices[i].value=item.choices[i]});
+ lastScroll=item.pos;view='';mode(item.view,true);updateTrail()
+}
+by('back').onclick=()=>go(-1);by('forward').onclick=()=>go(1);
+function wrap(el,key){
+ const fn=el[key];el[key]=()=>{fn();record(el===search)}
+}
+for(const id of ['original','custom','combine','draw','clear','reset','modify','shuffle','remix'])wrap(by(id),'onclick');
+for(const el of [...inputs,...cats,...choices,group])wrap(el,'onchange');
+wrap(search,'oninput');
+list.onscroll=()=>{if(lexical&&trail[cursor]?.view==='original')trail[cursor].pos=list.scrollTop};
+selected=entries.find(x=>x.text==='Indeterminate, leaning frozen');
+mode('custom');record()
+
+function fitResult(){
+ for(const [id,minimum] of [['phrase',17],['reason',13]]){
+  const node=by(id);
+  node.style.fontSize='';
+  let size=parseFloat(getComputedStyle(node).fontSize);
+  while(size>minimum && (node.scrollHeight>node.clientHeight || node.scrollWidth>node.clientWidth)){
+   size=Math.max(minimum,size-1);
+   node.style.fontSize=size+'px';
+  }
+  node.scrollTop=0;
+ }
+}
+if(typeof window!=='undefined'){
+ const observer=new MutationObserver(fitResult);
+ for(const id of ['phrase','reason'])observer.observe(by(id),{childList:true,characterData:true,subtree:true});
+ window.addEventListener('resize',fitResult);
+ if(document.fonts)document.fonts.ready.then(fitResult);
+ fitResult();
+}
+</script></html>
