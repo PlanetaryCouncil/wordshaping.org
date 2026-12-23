@@ -2269,6 +2269,38 @@
       }
     },
     {
+      "slug": "tentaculous",
+      "word": "tentaculous",
+      "pos": "adjective",
+      "say": "ten·TAK·yoo·lus",
+      "coiner": "marsita",
+      "status": "coined",
+      "gloss": "With many moving parts, with multiple complexities, with multiple nuances.",
+      "def": "With many moving parts, with multiple complexities, with multiple nuances.",
+      "cite": "Tentaculous judgment. Every adjective sparks a new multiverse.",
+      "etym": "tentacle (from New Latin tentaculum, a feeler) + -ous. The dictionaries already have tentacular, tentacled and tentaculate, but those are about having or resembling tentacles.",
+      "background": {
+        "text": "Posted by Marsita on X, 22 December 2026, about the House of Lords judgment in DPP v Collins [2006] UKHL 40, on what counts as “grossly offensive”. The poster shows the judge as an octopus, with an adjective at the end of each tentacle: open, just, multi-racial, enlightened, perfectionist, contemporary.",
+        "sources": [
+          {
+            "where": "Marsita the Ultra on X, 22 December 2026",
+            "url": "https://x.com/MarsitaTheUltra/status/2135431424505467148"
+          },
+          {
+            "where": "Grossly offensive — Independent Tribunal",
+            "url": "https://independenttribunal.org/research/grossly-offensive/"
+          },
+          {
+            "where": "tentacular — Merriam-Webster",
+            "url": "https://www.merriam-webster.com/dictionary/tentacular"
+          }
+        ]
+      },
+      "score": null,
+      "sightings": [],
+      "proposed": "Tentaculus"
+    },
+    {
       "slug": "not-obviously-obvious",
       "word": "kind of obvious but not obviously obvious",
       "pos": "adjective — wanted: obvious, but not to everyone",
