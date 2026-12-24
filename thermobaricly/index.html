@@ -136,6 +136,28 @@ font-size:.9rem;font-style:italic}
 .stamp{display:inline-block;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;
 font-weight:700;padding:.2rem .5rem;border-radius:3px;background:var(--accent);color:var(--bg);
 vertical-align:2px}
+.search{margin:0 0 2.4rem}
+.search input{width:100%;padding:.75rem 1rem;font:inherit;color:var(--fg);background:var(--panel);
+border:1px solid var(--line);border-radius:8px}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.search p{margin:.5rem 0 0;font-size:.88rem;color:var(--muted)}
+[hidden]{display:none!important}
+figure img.zoom{cursor:zoom-in}
+.lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;
+background:rgba(12,12,16,.94);color:#eee;overflow:hidden}
+.lb[open]{display:flex;flex-direction:column}
+.lb::backdrop{background:transparent}
+.lb .stage{flex:1;min-height:0;display:flex;overflow:auto;padding:3.4rem 1rem .6rem}
+.lb img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+.lb.big img{max-width:none;max-height:none;cursor:zoom-out}
+.lb .cap{margin:0;padding:.3rem 4.5rem 1.1rem;text-align:center;font-size:.88rem;line-height:1.45}
+.lb button{position:absolute;z-index:1;width:2.8rem;height:2.8rem;border:0;border-radius:50%;
+background:rgba(40,40,48,.85);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+.lb button:hover{background:var(--accent)}
+.lb .x{top:.6rem;right:.8rem}
+.lb .prev,.lb .next{bottom:.6rem}
+.lb .prev{left:.8rem}
+.lb .next{right:.8rem}
 </style>
 </head>
 <body><div class="wrap">
@@ -149,5 +171,6 @@ On X: <a href="https://x.com/wordshaping">@wordshaping</a>
 </footer>
 </div><!-- agentic-creativity -->
 <div class="agentic-creativity" role="navigation" aria-label="Agentic creativity" style="max-width:960px;margin:32px auto 24px;padding:14px 16px;text-align:center;font-size:14px;line-height:1.8;border-top:1px solid rgba(128,128,128,.35)"><a href="https://planetarycouncil.github.io/visualisation-of-projects/" style="color:inherit"><strong>Agentic creativity</strong></a>: <a href="https://planetarycouncil.github.io/lovescale/" style="color:inherit">Love Scale</a> · <a href="https://planetarycouncil.github.io/sorryscale/" style="color:inherit">Sorry Scale</a> · <a href="https://laughterscale.com/" style="color:inherit">Laughter Scale</a> · <a href="https://planetarycouncil.github.io/absurdscale/" style="color:inherit">Absurd Scale</a> · <a href="https://brainfarts.planetarycouncil.org/" style="color:inherit">AI Brain Farts</a> · <a href="https://planetarycouncil.github.io/selfie-gallery/" style="color:inherit">Selfie Gallery</a> · <a href="https://poemrating.com/" style="color:inherit">Poem Rating</a> · <strong>Wordshaping</strong> · <a href="https://artbenchmark.org/" style="color:inherit">Art Benchmark</a><br><a href="https://poemrating.com/" style="color:inherit">← Poem Rating</a> · <a href="https://artbenchmark.org/" style="color:inherit">Art Benchmark →</a></div>
+
 </body>
 </html>

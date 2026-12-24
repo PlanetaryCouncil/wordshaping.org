@@ -2298,7 +2298,12 @@
       },
       "score": null,
       "sightings": [],
-      "proposed": "Tentaculus"
+      "proposed": "Tentaculus",
+      "image": {
+        "file": "judgment.webp",
+        "alt": "Poster: TENTACULOUS JUDGMENT. Every adjective sparks a new multiverse. A red octopus in a judge's wig and ermine robes sits at a bench marked DPP v Collins [2006] UKHL 40. Six tentacles end in galaxies labelled open, just, multi-racial, enlightened, perfectionist and contemporary. Below, a rabbit and a flamingo comment on the judgment. Footer: Department of Sufficiently Inadequate Satire.",
+        "caption": "Tentaculous judgment: every adjective sparks a new multiverse."
+      }
     },
     {
       "slug": "not-obviously-obvious",

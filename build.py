@@ -140,7 +140,74 @@ font-size:.9rem;font-style:italic}
 .stamp{display:inline-block;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;
 font-weight:700;padding:.2rem .5rem;border-radius:3px;background:var(--accent);color:var(--bg);
 vertical-align:2px}
+.search{margin:0 0 2.4rem}
+.search input{width:100%;padding:.75rem 1rem;font:inherit;color:var(--fg);background:var(--panel);
+border:1px solid var(--line);border-radius:8px}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.search p{margin:.5rem 0 0;font-size:.88rem;color:var(--muted)}
+[hidden]{display:none!important}
+figure img.zoom{cursor:zoom-in}
+.lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;
+background:rgba(12,12,16,.94);color:#eee;overflow:hidden}
+.lb[open]{display:flex;flex-direction:column}
+.lb::backdrop{background:transparent}
+.lb .stage{flex:1;min-height:0;display:flex;overflow:auto;padding:3.4rem 1rem .6rem}
+.lb img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+.lb.big img{max-width:none;max-height:none;cursor:zoom-out}
+.lb .cap{margin:0;padding:.3rem 4.5rem 1.1rem;text-align:center;font-size:.88rem;line-height:1.45}
+.lb button{position:absolute;z-index:1;width:2.8rem;height:2.8rem;border:0;border-radius:50%;
+background:rgba(40,40,48,.85);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+.lb button:hover{background:var(--accent)}
+.lb .x{top:.6rem;right:.8rem}
+.lb .prev,.lb .next{bottom:.6rem}
+.lb .prev{left:.8rem}
+.lb .next{right:.8rem}
 """
+
+# One lightbox for every picture on a page. Without scripts, linked images still open.
+LIGHTBOX = """<script>(function(){
+var pics=[].filter.call(document.querySelectorAll('figure img'),function(i){
+var a=i.closest('a');return !a||/\\.(webp|jpe?g|png|gif)$/i.test(a.pathname)});
+if(!pics.length||!window.HTMLDialogElement)return;
+var d=document.createElement('dialog'),n=0,sx=null;d.className='lb';d.setAttribute('aria-label','Image gallery');
+d.innerHTML='<button class="x" aria-label="Close">\u00d7</button><div class="stage"><img alt=""></div>'+
+'<p class="cap" aria-live="polite"></p><button class="prev" aria-label="Previous image">\u2039</button>'+
+'<button class="next" aria-label="Next image">\u203a</button>';
+document.body.appendChild(d);
+var q=function(s){return d.querySelector(s)},im=q('img'),st=q('.stage');
+function show(k){n=(k+pics.length)%pics.length;var p=pics[n],a=p.closest('a'),
+c=p.closest('figure').querySelector('figcaption');d.classList.remove('big');
+im.src=a?a.href:p.src;im.alt=p.alt;
+q('.cap').textContent=(c?c.textContent:'')+(pics.length>1?(c?'  \u00b7  ':'')+(n+1)+' / '+pics.length:'')}
+function open(k){show(k);d.showModal();document.documentElement.style.overflow='hidden'}
+d.addEventListener('close',function(){document.documentElement.style.overflow=''});
+pics.forEach(function(p,k){var a=p.closest('a'),t=a||p;p.classList.add('zoom');
+if(!a){p.tabIndex=0;p.setAttribute('role','button')}
+t.addEventListener('click',function(ev){if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();open(k)});
+if(!a)p.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open(k)}})});
+if(pics.length<2)q('.prev').hidden=q('.next').hidden=true;
+q('.prev').onclick=function(){show(n-1)};q('.next').onclick=function(){show(n+1)};
+q('.x').onclick=function(){d.close()};
+st.onclick=function(ev){if(ev.target===im)d.classList.toggle('big');else d.close()};
+d.addEventListener('keydown',function(ev){if(ev.key==='ArrowLeft')show(n-1);if(ev.key==='ArrowRight')show(n+1)});
+st.addEventListener('touchstart',function(ev){sx=ev.touches.length===1?ev.touches[0].clientX:null},{passive:true});
+st.addEventListener('touchend',function(ev){if(sx===null||d.classList.contains('big'))return;
+var m=ev.changedTouches[0].clientX-sx;sx=null;if(Math.abs(m)>50)show(n+(m<0?1:-1))},{passive:true});
+})();</script>"""
+
+SEARCH = """<div class="search" role="search" hidden><input id="q" type="search" autocomplete="off"
+placeholder="Search the words" aria-label="Search the words"><p id="qn" role="status"></p></div>
+<script>document.addEventListener('DOMContentLoaded',function(){
+var f=function(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()},
+q=document.getElementById('q'),out=document.getElementById('qn'),
+es=[].map.call(document.querySelectorAll('.entry'),function(x){return{x:x,s:f(x.textContent+' '+(x.dataset.s||''))}});
+q.closest('.search').hidden=false;
+function run(){var ts=f(q.value).split(/\\s+/).filter(Boolean),c=0;
+es.forEach(function(o){var ok=ts.every(function(t){return o.s.indexOf(t)>-1});o.x.hidden=!ok;if(ok)c++});
+document.querySelectorAll('.group').forEach(function(g){g.hidden=!g.querySelector('.entry:not([hidden])')});
+document.querySelectorAll('.wotd,.rest').forEach(function(r){r.hidden=ts.length>0});
+out.textContent=ts.length?(c?c+(c===1?' word':' words'):'No word for that yet.'):''}
+q.addEventListener('input',run);run()});</script>"""
 
 LABEL = {"marsita": "coined here", "venus": "coined here",
          "claude": "suggested", "wild": "found in the wild"}
@@ -189,6 +256,7 @@ On X: <a href="{X}">@wordshaping</a>
 </footer>
 </div><!-- agentic-creativity -->
 <div class="agentic-creativity" role="navigation" aria-label="Agentic creativity" style="max-width:960px;margin:32px auto 24px;padding:14px 16px;text-align:center;font-size:14px;line-height:1.8;border-top:1px solid rgba(128,128,128,.35)"><a href="https://planetarycouncil.github.io/visualisation-of-projects/" style="color:inherit"><strong>Agentic creativity</strong></a>: <a href="https://planetarycouncil.github.io/lovescale/" style="color:inherit">Love Scale</a> · <a href="https://planetarycouncil.github.io/sorryscale/" style="color:inherit">Sorry Scale</a> · <a href="https://laughterscale.com/" style="color:inherit">Laughter Scale</a> · <a href="https://planetarycouncil.github.io/absurdscale/" style="color:inherit">Absurd Scale</a> · <a href="https://brainfarts.planetarycouncil.org/" style="color:inherit">AI Brain Farts</a> · <a href="https://planetarycouncil.github.io/selfie-gallery/" style="color:inherit">Selfie Gallery</a> · <a href="https://poemrating.com/" style="color:inherit">Poem Rating</a> · <strong>Wordshaping</strong> · <a href="https://artbenchmark.org/" style="color:inherit">Art Benchmark</a><br><a href="https://poemrating.com/" style="color:inherit">← Poem Rating</a> · <a href="https://artbenchmark.org/" style="color:inherit">Art Benchmark →</a></div>
+{LIGHTBOX if "<figure" in body else ""}
 </body>
 </html>
 """
@@ -543,7 +611,11 @@ def lexicon_page(d, site, author):
             orig = ("" if w["proposed"] == w["word"] else
                     f'<div class="orig">first written <b>{e(w["proposed"])}</b></div>')
             tag = WANTED_BADGE if w["status"] == "wanted" else badge(w["coiner"], pby)
-            out.append(f'<div class="entry"><a class="w" href="{w["slug"]}/">{e(w["word"])}</a> '
+            # Searchable though not shown here: other forms, sub-words, listed variants.
+            extra = " ".join([w["slug"], w.get("forms", ""), w.get("cite", ""), *w.get("was", []),
+                              *(s["word"] for s in w.get("sub", [])),
+                              *(x for sp in w.get("spectra", []) for x in sp["items"])])
+            out.append(f'<div class="entry" data-s="{e(extra)}"><a class="w" href="{w["slug"]}/">{e(w["word"])}</a> '
                        f'<span class="pos">{e(w["pos"])}</span> {tag}{cred}{seen}'
                        f'<p>{e(w["def"])}</p>{orig}</div>')
         return "\n".join(out)
@@ -559,7 +631,7 @@ def lexicon_page(d, site, author):
             f'<p class="byline">A lexicon by <b>{e(author["name"])}</b></p>'
             f'<p class="tag-line">Words that should already exist.</p>'
             f'<blockquote class="epi">Subtle nuances like this matter. '
-            f'Good wordsmithing and wordshaping matters.</blockquote>')
+            f'Good wordsmithing and wordshaping matters.</blockquote>' + SEARCH)
     wd = word_of_the_day(ws)
     if wd:
         def band(x):
@@ -599,13 +671,13 @@ def lexicon_page(d, site, author):
                  '})();</script>')
 
     for title, lede, lst in groups:
-        body += f'<h2>{title}</h2><p class="lede">{lede}</p>{block(lst)}'
-    body += (f'<h2>Eight false seams</h2><p class="lede">Chunks heard as single suffixes where the '
+        body += f'<section class="group"><h2>{title}</h2><p class="lede">{lede}</p>{block(lst)}</section>'
+    body += (f'<div class="rest"><h2>Eight false seams</h2><p class="lede">Chunks heard as single suffixes where the '
              f'join actually falls elsewhere. Three of the eight are now in dictionaries or academic '
              f'use. Nothing distinguishes them from the other five except that enough people repeated '
              f'them.</p><table><thead><tr><th>heard as</th><th>actually</th><th>fate</th></tr></thead>'
              f'<tbody>{seams}</tbody></table>'
-             f'<h2>How the words were made</h2>{rules}')
+             f'<h2>How the words were made</h2>{rules}</div>')
 
     ld = {"@context": "https://schema.org", "@type": "DefinedTermSet",
           "name": "Wordshaping", "url": site + "/",
