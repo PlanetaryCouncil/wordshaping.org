@@ -79,6 +79,7 @@ font-weight:700;padding:.15rem .45rem;border-radius:3px;vertical-align:2px}
 .acro b{display:inline-block;width:1.4rem;color:var(--accent)}
 .spectrum{columns:2 14rem;column-gap:2rem;padding-left:1.1rem;margin:0 0 1.6rem;font-family:Georgia,serif}
 .spectrum li{break-inside:avoid;margin:.15rem 0}
+.spectrum.layers{columns:auto;padding-left:1.6rem;font-size:1.1rem}
 .statement{border-left:3px solid var(--accent);margin:0 0 1.6rem;padding:.2rem 0 .2rem 1.2rem;font-family:Georgia,serif}
 .statement .signed{margin:.1rem 0;font-style:italic;color:var(--muted)}
 .cite{font-family:Georgia,serif;font-style:italic;color:var(--muted);padding-left:1rem;
@@ -474,8 +475,9 @@ def word_page(w, site, d):
         p.append(f'<h2>{e(sp["title"])}</h2>')
         if sp.get("lede"):
             p.append(f'<p class="lede">{e(sp["lede"])}</p>')
-        p.append('<ul class="spectrum">' + "".join(
-            f'<li>{e(x)}</li>' for x in sp["items"]) + '</ul>')
+        tag, cls = ("ol", "spectrum layers") if sp.get("ordered") else ("ul", "spectrum")
+        p.append(f'<{tag} class="{cls}">' + "".join(
+            f'<li>{e(x)}</li>' for x in sp["items"]) + f'</{tag}>')
     st = w.get("statement")
     if st:
         p.append(f'<h2>{e(st["title"])}</h2><blockquote class="statement">'

@@ -2314,6 +2314,19 @@
       "status": "wanted",
       "def": "Kind of obvious, but not obviously obvious. There is a non-zero chance someone may not know, so you are not making yourself a fool by pointing it out, although a disclaimer would be practical: “I know it is obvious, but…”",
       "cite": "I know it is obvious, but…",
+      "spectra": [
+        {
+          "title": "Obviousness has layers",
+          "lede": "Some adjectives stack very well, some of them not very well. Not every combination works. We update this list while we are shopping for a new word.",
+          "ordered": true,
+          "items": [
+            "Obvious.",
+            "Obviously obvious.",
+            "Laughably obviously obvious.",
+            "Ridiculously embarrassingly laughably obvious."
+          ]
+        }
+      ],
       "etym": "obvious is from Latin obvius, “in the way”, from ob viam, “against the road”: the thing you meet on the road, that you cannot miss. The gap is for things that are on the road, but not everyone walks that road.",
       "note": "Need a word for such kind of obvious vibe.\n\nEnglish has two settings: obvious, and not obvious. Saying an obvious thing risks making yourself a fool, and saying nothing risks someone not knowing. So people reach for a disclaimer every time. A word would carry the disclaimer inside it.",
       "attested": [
