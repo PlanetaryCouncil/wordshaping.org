@@ -2392,6 +2392,71 @@
       ]
     },
     {
+      "slug": "niedopowiedzenie",
+      "word": "niedopowiedzenie",
+      "pos": "noun, Polish — wanted: the English for it",
+      "say": "nyeh·do·po·vyeh·DZEH·nyeh",
+      "coiner": "marsita",
+      "status": "wanted",
+      "def": "Something left unsaid. Sometimes on purpose, sometimes not on purpose. When it is on purpose it is not ambiguity, it is a very precise ambiguity: you have to read between the lines.",
+      "etym": "Polish, in three parts: nie-, “not”, + do-, “all the way to the end”, + powiedzenie, “saying”. Dopowiedzieć is to say the rest of it. Niedopowiedzenie is the rest of it, not said.",
+      "note": "One of my favourite Polish words, because you need to have intelligence, context, awareness. You need to know.\n\nThe dictionaries usually offer understatement. But an understatement says less than the truth, and a niedopowiedzenie stops before the end and leaves the end to you. English has a word for each piece of it, and no everyday word for the whole.",
+      "attested": [
+        {
+          "where": "understatement",
+          "what": "The usual translation. Right when something is deliberately played down: “that was quite an understatement”. But the thing is still said, only smaller.",
+          "url": "https://en.wiktionary.org/wiki/understatement"
+        },
+        {
+          "where": "implication, innuendo, insinuation",
+          "what": "Something suggested between the lines. Innuendo and insinuation usually lean towards the rude or the hostile; a niedopowiedzenie can be tender.",
+          "url": "https://en.wiktionary.org/wiki/innuendo"
+        },
+        {
+          "where": "omission, leaving something unsaid",
+          "what": "The missing piece, but without the invitation to work out what it was.",
+          "url": "https://en.wiktionary.org/wiki/omission"
+        },
+        {
+          "where": "ambiguity, vagueness",
+          "what": "Several possible meanings, or no clear one. A deliberate niedopowiedzenie can have exactly one, for those who know.",
+          "url": "https://en.wiktionary.org/wiki/ambiguity"
+        },
+        {
+          "where": "loose end",
+          "what": "An unfinished thread in a story or a conversation. Usually not on purpose, and usually waiting to be tied up.",
+          "url": "https://en.wiktionary.org/wiki/loose_end"
+        },
+        {
+          "where": "implicature — linguistics",
+          "what": "What is meant without being said. Probably the closest in meaning, but it is a technical term that nobody uses at dinner.",
+          "url": "https://en.wikipedia.org/wiki/Implicature"
+        },
+        {
+          "where": "aposiopesis — rhetoric",
+          "what": "Breaking off mid-sentence on purpose: “Do that again and I'll…” Only the broken sentence, and only on purpose.",
+          "url": "https://en.wikipedia.org/wiki/Aposiopesis"
+        }
+      ],
+      "background": {
+        "text": "In the Polish dictionaries.",
+        "sources": [
+          {
+            "where": "niedopowiedzenie — Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/niedopowiedzenie"
+          },
+          {
+            "where": "niedopowiedzenie — Cambridge Polish–English Dictionary",
+            "url": "https://dictionary.cambridge.org/dictionary/polish-english/niedopowiedzenie"
+          }
+        ]
+      },
+      "proposals": [],
+      "score": null,
+      "sightings": [],
+      "proposed": "niedopowiedzenie"
+    },
+    {
       "slug": "heybrofication",
       "word": "heybrofication",
       "pos": "noun",
